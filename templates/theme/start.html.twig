@@ -1,0 +1,14 @@
+{% extends 'base-fullscreen.html.twig' %}
+
+{% block title %}{{ theme.title }}{% endblock %}
+
+{% block body %}
+    <h1><center>{{ theme.title }}</h1>
+
+            {% if slide.image %}
+                <center><img src="/images/slides/theme1/{{ slide.image }}" alt="Image du slide" width="60%">
+            {% endif %}
+            <br>
+            <button type="submit" class="btn btn-primary">Précédent</button>
+            <button type="submit" class="btn btn-primary">Suivant</button>
+{% endblock %}

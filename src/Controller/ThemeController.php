@@ -14,9 +14,33 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/theme')]
 final class ThemeController extends AbstractController
 {
+    #[Route('/start', name: 'app_theme_start', methods: ['GET'])]
+    public function start(ThemeRepository $themeRepository): Response
+    {
+        $theme = $themeRepository->findOneById(1);
+
+        return $this->render('theme/start.html.twig', [
+            'theme' => $theme,
+        ]);
+    }
+
+    #[Route('/next/{id}', name: 'app_theme_next', methods: ['GET'])]
+    public function next(Theme $theme): Response
+    {
+        $slides = [
+            'slide1' => ['image' => 'slide_01.jpg', 'content' => 'Slide 1 content'],
+            'slide2' => ['image' => 'slide_02.jpg', 'content' => 'Slide 2 content'],
+        ];
+        return $this->render('theme/start.html.twig', [
+            'theme' => $theme,
+            'slide' => $slides['slide1'],
+        ]);
+    }
+
     #[Route(name: 'app_theme_index', methods: ['GET'])]
     public function index(ThemeRepository $themeRepository): Response
     {
+
         return $this->render('theme/index.html.twig', [
             'themes' => $themeRepository->findAll(),
         ]);
