@@ -36,8 +36,16 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/user, roles: ROLE_ADMIN }
+        - { path: ^/image, roles: ROLE_ADMIN }
+        - { path: ^/credit, roles: ROLE_ADMIN }
+        - { path: ^/theme, roles: ROLE_ADMIN }
+        - { path: ^/slide, roles: ROLE_ADMIN }
+        - { path: ^/slide/show, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
+    role_hierarchy:
+        ROLE_ADMIN:       ROLE_USER
+        ROLE_SUPER_ADMIN: [ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
 
 when@test:
     security:
