@@ -24,16 +24,24 @@ final class ThemeController extends AbstractController
         ]);
     }
 
-    #[Route('/next/{id}', name: 'app_theme_next', methods: ['GET'])]
-    public function next(Theme $theme): Response
+    #[Route('/next/{id}/{index}', name: 'app_theme_next', defaults: ['index' => 0], requirements: ['index' => '\\d+'], methods: ['GET'])]
+    public function next(Theme $theme, int $index = 0): Response
     {
+        $themeId = $theme->getId();
         $slides = [
-            'slide1' => ['image' => 'slide_01.jpg', 'content' => 'Slide 1 content'],
-            'slide2' => ['image' => 'slide_02.jpg', 'content' => 'Slide 2 content'],
+            'slide1' => ['image' => $themeId.'_slide_01.jpg', 'content' => 'Slide 1 content'],
+            'slide2' => ['image' => $themeId.'_slide_02.jpg', 'content' => 'Slide 2 content'],
         ];
+        $slides = array_values($slides);
+        $slideCount = count($slides);
+        $slideIndex = $index % $slideCount;
+
         return $this->render('theme/start.html.twig', [
             'theme' => $theme,
-            'slide' => $slides['slide1'],
+            'slide' => $slides[$slideIndex],
+            'slideIndex' => $slideIndex,
+            'previousIndex' => ($slideIndex - 1 + $slideCount) % $slideCount,
+            'nextIndex' => ($slideIndex + 1) % $slideCount,
         ]);
     }
 
