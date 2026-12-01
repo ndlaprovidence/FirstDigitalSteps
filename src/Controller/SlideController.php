@@ -17,6 +17,7 @@ final class SlideController extends AbstractController
     #[Route(name: 'app_slide_index', methods: ['GET'])]
     public function index(SlideRepository $slideRepository): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('slide/index.html.twig', [
             'slides' => $slideRepository->findAll(),
         ]);
@@ -25,6 +26,7 @@ final class SlideController extends AbstractController
     #[Route('/new', name: 'app_slide_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $slide = new Slide();
         $form = $this->createForm(SlideType::class, $slide);
         $form->handleRequest($request);
@@ -45,6 +47,7 @@ final class SlideController extends AbstractController
     #[Route('/{id}', name: 'app_slide_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Slide $slide): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('slide/show.html.twig', [
             'slide' => $slide,
         ]);
@@ -53,6 +56,7 @@ final class SlideController extends AbstractController
     #[Route('/{id}/edit', name: 'app_slide_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Slide $slide, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $form = $this->createForm(SlideType::class, $slide);
         $form->handleRequest($request);
 
@@ -71,6 +75,7 @@ final class SlideController extends AbstractController
     #[Route('/{id}', name: 'app_slide_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Slide $slide, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         if ($this->isCsrfTokenValid('delete'.$slide->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($slide);
             $entityManager->flush();

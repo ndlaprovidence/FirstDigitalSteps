@@ -17,6 +17,7 @@ final class SlideShowController extends AbstractController
     #[Route(name: 'app_slide_show_index', methods: ['GET'])]
     public function index(SlideShowRepository $slideShowRepository): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('slide_show/index.html.twig', [
             'slide_shows' => $slideShowRepository->findAll(),
         ]);
@@ -25,6 +26,7 @@ final class SlideShowController extends AbstractController
     #[Route('/new', name: 'app_slide_show_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $slideShow = new SlideShow();
         $form = $this->createForm(SlideShowType::class, $slideShow);
         $form->handleRequest($request);
@@ -45,6 +47,7 @@ final class SlideShowController extends AbstractController
     #[Route('/{id}', name: 'app_slide_show_show', methods: ['GET'])]
     public function show(SlideShow $slideShow): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('slide_show/show.html.twig', [
             'slide_show' => $slideShow,
         ]);
@@ -53,6 +56,7 @@ final class SlideShowController extends AbstractController
     #[Route('/{id}/edit', name: 'app_slide_show_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, SlideShow $slideShow, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $form = $this->createForm(SlideShowType::class, $slideShow);
         $form->handleRequest($request);
 
@@ -71,6 +75,7 @@ final class SlideShowController extends AbstractController
     #[Route('/{id}', name: 'app_slide_show_delete', methods: ['POST'])]
     public function delete(Request $request, SlideShow $slideShow, EntityManagerInterface $entityManager): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         if ($this->isCsrfTokenValid('delete'.$slideShow->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($slideShow);
             $entityManager->flush();

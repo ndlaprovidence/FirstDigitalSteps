@@ -17,6 +17,7 @@ final class AnswerController extends AbstractController
     #[Route(name: 'app_answer_index', methods: ['GET'])]
     public function index(AnswerRepository $answerRepository): HttpResponse
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('answer/index.html.twig', [
             'answers' => $answerRepository->findAll(),
         ]);
@@ -25,6 +26,7 @@ final class AnswerController extends AbstractController
     #[Route('/new', name: 'app_answer_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): HttpResponse
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $answer = new Answer();
         $form = $this->createForm(AnswerType::class, $answer);
         $form->handleRequest($request);
@@ -45,6 +47,7 @@ final class AnswerController extends AbstractController
     #[Route('/{id}', name: 'app_answer_show', methods: ['GET'])]
     public function show(Answer $answer): HttpResponse
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('answer/show.html.twig', [
             'answer' => $answer,
         ]);
@@ -53,6 +56,7 @@ final class AnswerController extends AbstractController
     #[Route('/{id}/edit', name: 'app_answer_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Answer $answer, EntityManagerInterface $entityManager): HttpResponse
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $form = $this->createForm(AnswerType::class, $answer);
         $form->handleRequest($request);
 
@@ -71,6 +75,7 @@ final class AnswerController extends AbstractController
     #[Route('/{id}', name: 'app_answer_delete', methods: ['POST'])]
     public function delete(Request $request, Answer $answer, EntityManagerInterface $entityManager): HttpResponse
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         if ($this->isCsrfTokenValid('delete'.$answer->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($answer);
             $entityManager->flush();
