@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: SlideRepository::class)]
+#[ORM\Table(name: 'tbl_slide')]
 class Slide
 {
     #[ORM\Id]
