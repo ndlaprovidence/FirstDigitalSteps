@@ -1,19 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{'FirstDigitalSteps'|trans}}{% endblock %}
+{% block title %}Projet Premiers Pas Numériques{% endblock %}
 
 {% block body %}
 <style>
     .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
     .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    .theme-link {
+        display: flex;
+        min-height: 180px;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        text-decoration: none;
+    }
 </style>
 
 <div class="example-wrapper">
-    <h1>Page principal :</h1>
+    <h1>Des questions pour prouver votre bonne attitude envers le matériel informatique</h1>
 
-    <ul>
-        <li>Page de présentation</li>
-        <li>proposer de créer une session ou dans en rejoindre une</li>
-    </ul>
+    <center>Les questions sont regroupées en plusieurs parties qui chacune à des diaporama pour revoir les notions importantes</center>
+</div>
+<div class="d-grid gap-2 col-6 mx-auto">
+    {% for theme in themes %}
+        <a class="btn-solid theme-primary theme-link" href="{{ path('app_theme_next', {id: theme.id}) }}">{{ theme.title }}</a>
+    {% else %}
+        <p>Aucun thème disponible pour le moment.</p>
+    {% endfor %}
 </div>
 {% endblock %}

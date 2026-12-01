@@ -42,7 +42,7 @@ final class SlideController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_slide_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_slide_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Slide $slide): Response
     {
         return $this->render('slide/show.html.twig', [
@@ -50,7 +50,7 @@ final class SlideController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_slide_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_slide_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Slide $slide, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(SlideType::class, $slide);
@@ -68,7 +68,7 @@ final class SlideController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_slide_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_slide_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Slide $slide, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$slide->getId(), $request->getPayload()->getString('_token'))) {

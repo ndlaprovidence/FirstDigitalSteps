@@ -1,0 +1,18 @@
+{% extends 'base-fullscreen.html.twig' %}
+
+{% block title %}{{ theme.title }}{% endblock %}
+
+{% block body %}
+<a class="btn btn-secondary" href="{{ path('app_index') }}">Accueil</a>
+<a class="btn btn-primary float-end" href="{{ path('app_start') }}">Jouer</a>
+    <h1><center>{{ theme.title }}</h1>
+
+            {% if slide is defined and slide.image is defined %}
+                <center><img src="/images/slides/theme{{ theme.id }}/{{ slide.image }}" alt="Image du slide" width="55%">
+            {% endif %}
+            <br>
+            {% if slideIndex is defined %}
+                <a class="btn btn-primary" href="{{ path('app_theme_next', {id: theme.id, index: previousIndex}) }}">Précédent</a>
+                <a class="btn btn-primary" href="{{ path('app_theme_next', {id: theme.id, index: nextIndex}) }}">Suivant</a>
+            {% endif %}
+{% endblock %}

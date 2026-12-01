@@ -14,9 +14,41 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/theme')]
 final class ThemeController extends AbstractController
 {
+    #[Route('/start', name: 'app_theme_start', methods: ['GET'])]
+    public function start(ThemeRepository $themeRepository): Response
+    {
+        $theme = $themeRepository->findOneById(1);
+
+        return $this->render('theme/start.html.twig', [
+            'theme' => $theme,
+        ]);
+    }
+
+    #[Route('/next/{id}/{index}', name: 'app_theme_next', defaults: ['index' => 0], requirements: ['index' => '\\d+'], methods: ['GET'])]
+    public function next(Theme $theme, int $index = 0): Response
+    {
+        $themeId = $theme->getId();
+        $slides = [
+            'slide1' => ['image' => $themeId.'_slide_01.jpg', 'content' => 'Slide 1 content'],
+            'slide2' => ['image' => $themeId.'_slide_02.jpg', 'content' => 'Slide 2 content'],
+        ];
+        $slides = array_values($slides);
+        $slideCount = count($slides);
+        $slideIndex = $index % $slideCount;
+
+        return $this->render('theme/start.html.twig', [
+            'theme' => $theme,
+            'slide' => $slides[$slideIndex],
+            'slideIndex' => $slideIndex,
+            'previousIndex' => ($slideIndex - 1 + $slideCount) % $slideCount,
+            'nextIndex' => ($slideIndex + 1) % $slideCount,
+        ]);
+    }
+
     #[Route(name: 'app_theme_index', methods: ['GET'])]
     public function index(ThemeRepository $themeRepository): Response
     {
+
         return $this->render('theme/index.html.twig', [
             'themes' => $themeRepository->findAll(),
         ]);
