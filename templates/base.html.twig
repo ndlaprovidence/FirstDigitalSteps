@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}{{'Welcome!'|trans}}{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>fds</text></svg>">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         {% block stylesheets %}
         {% endblock %}
@@ -21,50 +21,63 @@
     </head>
     <body class="bg-white">
         <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top z-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="{{ path('app_index') }}">{{'FirstDigitalSteps'|trans}}</a>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        {# {% if is_granted('ROLE_ADMIN') %} #}
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                {{'Administration'|trans}}
-                            </a>
-                            <ul class="dropdown-menu">
-                                {# <li><a class="dropdown-item" href="#">Another action</a></li> #}
-                                {# {% if is_granted('ROLE_SUPER_ADMIN') %} #}
-                                <li><hr class="dropdown-divider"></li>
-                                {# <li><a class="dropdown-item" href="{{ path('app_slideshow_index') }}">{{'slideshow'|trans}}</a></li> #}
-                                <li><a class="dropdown-item" href="{{ path('app_theme_index') }}">{{'theme'|trans}}</a></li>
-                                <li><a class="dropdown-item" href="{{ path('app_question_index') }}">{{'Question'|trans}}</a></li>
-                                <li><a class="dropdown-item" href="{{ path('app_answer_index') }}">{{'Answer'|trans}}</a></li>
-                                {# {% endif %} #}
-                            </ul>
-                        </li>
-                        {# {% endif %} #}
-                        {% if app.user %}
-                            <a href="{{ logout_path() }}" class="link-light">
-                            <button type="button" class="btn btn-primary">
-                                {{ "Logout"|trans }}
-                            </button>
-                            </a>
-                        {% else %}
-                            <div class="d-flex column-gap-1">
-                            <a href="{{ path('app_login') }}" class="link-light">
-                                <button type="button" class="btn btn-primary {% if path(name = 'app_login') in app.request.server.get('REQUEST_URI') %}active{% endif %}">
-                                {{ "Log in"|trans }}
-                                </button>
-                            </a>
-                            <a href="{{ path('app_register') }}" class="link-light">
-                                <button type="button" class="btn btn-primary {% if path(name = 'app_register') in app.request.server.get('REQUEST_URI') %}active{% endif %}">
-                                {{ "Register"|trans }}
-                                </button>
-                            </a>
-                            </div>
-                        {% endif %}
+        <div class="container-fluid">
+            <a class="navbar-brand {% if path(name = 'app_register') in app.request.server.get('REQUEST_URI') %}active{% endif %}" href="{{ path('app_index') }}">{{'FirstDigitalSteps'|trans}}</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                {% if is_granted('ROLE_SUPER_ADMIN') %}
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    {{'Administration'|trans}}
+                    </a>
+                    <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{{ path('app_theme_index') }}">{{'Themes'|trans}}</a></li>
+                    {# <li><a class="dropdown-item" href="{{ path('app_slide_show_index') }}">{{'Slide show'|trans}}</a></li> #}
+                    {# <li><a class="dropdown-item" href="{{ path('app_slide_index') }}">{{'Slide'|trans}}</a></li> #}
+                    <li><a class="dropdown-item" href="{{ path('app_question_index') }}">{{'Question'|trans}}</a></li>
+                    <li><a class="dropdown-item" href="{{ path('app_answer_index') }}">{{'Answer'|trans}}</a></li>
+                    {# <li><a class="dropdown-item" href="{{ path('app_session_index') }}">{{'Session'|trans}}</a></li> #}
+                    {# <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li> #}
+                    <li><hr class="dropdown-divider"></li>
+                    {# <li><a class="dropdown-item" href="{{ path('app_user_index') }}">{{'Users'|trans}}</a></li> #}
                     </ul>
+                </li>
+                {% endif %}
+
+                {# {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_session_new') }}">{{'Create session'|trans}}</a>
+                    </li>
+                {% endif %} #}
+            </ul>
+            {% if app.user %}
+                <a href="{{ logout_path() }}" class="link-light">
+                <button type="button" class="btn btn-primary">
+                    {{ "Logout"|trans }}
+                </button>
+                </a>
+            {% else %}
+                <div class="d-flex column-gap-1">
+                <a href="{{ path('app_login') }}" class="link-light">
+                    <button type="button" class="btn btn-primary {% if path(name = 'app_login') in app.request.server.get('REQUEST_URI') %}active{% endif %}">
+                    {{ "Log in"|trans }}
+                    </button>
+                </a>
+                <a href="{{ path('app_register') }}" class="link-light">
+                    <button type="button" class="btn btn-primary {% if path(name = 'app_register') in app.request.server.get('REQUEST_URI') %}active{% endif %}">
+                    {{ "Register"|trans }}
+                    </button>
+                </a>
                 </div>
+            {% endif %}
+
             </div>
+        </div>
         </nav>
         <div class="px-5 py-2">
             {% block body %}{% endblock %}
