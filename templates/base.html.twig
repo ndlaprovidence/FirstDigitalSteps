@@ -51,10 +51,9 @@
                         </ul>
                     </li>
                     {% endif %}
-
-                    {#  <li class="nav-item">
+                    <li class="nav-item {% if path(name = 'app_session_new') in app.request.server.get('REQUEST_URI') %} visually-hidden{% endif %}">
                         <a class="nav-link" href="{{ path('app_session_new') }}">{{'Create session'|trans}}</a>
-                        </li> #}
+                    </li>
                 </ul>
                 {% if app.user %}
                     <a href="{{ logout_path() }}" class="link-light">
