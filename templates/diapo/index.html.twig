@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projet Premiers Pas Numériques{% endblock %}
+
+{% block body %}
+<style>
+    .theme-link {
+        display: flex;
+        min-height: 180px;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        text-decoration: none;
+    }
+</style>
+<div class="d-grid gap-2 col-6 mx-auto">
+    {% for theme in themes %}
+        <a class="btn-solid theme-primary theme-link" href="{{ path('app_theme_next', {id: theme.id}) }}">{{ theme.title }}</a>
+    {% else %}
+        <p>Aucun thème disponible pour le moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}
