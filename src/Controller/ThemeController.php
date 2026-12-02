@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Slide;
 use App\Entity\Theme;
 use App\Form\ThemeType;
 use App\Repository\ThemeRepository;
@@ -19,21 +20,31 @@ final class ThemeController extends AbstractController
     {
         $theme = $themeRepository->findOneById(1);
 
-        return $this->render('theme/start.html.twig', [
-            'theme' => $theme,
+        if ($theme === null) {
+            throw $this->createNotFoundException('Aucun thème disponible.');
+        }
+
+        return $this->redirectToRoute('app_theme_next', [
+            'id' => $theme->getId(),
+            'index' => 0,
         ]);
     }
 
     #[Route('/next/{id}/{index}', name: 'app_theme_next', defaults: ['index' => 0], requirements: ['index' => '\\d+'], methods: ['GET'])]
     public function next(Theme $theme, int $index = 0): Response
     {
-        $themeId = $theme->getId();
-        $slides = [
-            'slide1' => ['image' => $themeId.'_slide_01.jpg', 'content' => 'Slide 1 content'],
-            'slide2' => ['image' => $themeId.'_slide_02.jpg', 'content' => 'Slide 2 content'],
-        ];
-        $slides = array_values($slides);
+        $slideShow = $theme->getSlideShows()->first();
+        $slides = $slideShow === false ? [] : $slideShow->getSlides()->toArray();
+        usort($slides, static fn (Slide $left, Slide $right): int => $left->getPosition() <=> $right->getPosition());
         $slideCount = count($slides);
+
+        if ($slideCount === 0) {
+            return $this->render('theme/start.html.twig', [
+                'theme' => $theme,
+                'slide' => null,
+            ]);
+        }
+
         $slideIndex = $index % $slideCount;
 
         return $this->render('theme/start.html.twig', [

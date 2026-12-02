@@ -28,7 +28,7 @@ class Theme
     /**
      * @var Collection<int, SlideShow>
      */
-    #[ORM\OneToMany(targetEntity: SlideShow::class, mappedBy: 'theme')]
+    #[ORM\OneToMany(targetEntity: SlideShow::class, mappedBy: 'Theme')]
     private Collection $slideShows;
 
 
@@ -36,6 +36,7 @@ class Theme
     public function __construct()
     {
         $this->questions = new ArrayCollection();
+        $this->slideShows = new ArrayCollection();
     }
 
 
@@ -84,6 +85,14 @@ class Theme
         }
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, SlideShow>
+     */
+    public function getSlideShows(): Collection
+    {
+        return $this->slideShows;
     }
 
 
