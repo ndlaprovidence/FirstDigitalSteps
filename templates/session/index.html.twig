@@ -19,8 +19,8 @@
                 <td>{{ session.id }}</td>
                 <td>{{ session.Code }}</td>
                 <td>
-                    <a href="{{ path('app_session_show', {'id': session.id}) }}">{{"show"|trans}}</a>
-                    <a href="{{ path('app_session_edit', {'id': session.id}) }}">{{"edit"|trans}}</a>
+                    <a href="{{ path('app_session_show', {'Code': session.Code}) }}">{{"show"|trans}}</a>
+                    <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">{{"edit"|trans}}</a>
                 </td>
             </tr>
         {% else %}
