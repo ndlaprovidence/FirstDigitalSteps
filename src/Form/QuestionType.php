@@ -3,7 +3,6 @@
 namespace App\Form;
 
 use App\Entity\Question;
-use App\Entity\Statistic;
 use App\Entity\Theme;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -15,12 +14,8 @@ class QuestionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('Text')
+            ->add('text')
             ->add('explication')
-            ->add('statistic', EntityType::class, [
-                'class' => Statistic::class,
-                'choice_label' => 'id',
-            ])
             ->add('theme', EntityType::class, [
                 'class' => Theme::class,
                 'choice_label' => 'title',
