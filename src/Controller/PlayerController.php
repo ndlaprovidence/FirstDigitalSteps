@@ -27,16 +27,17 @@ final class PlayerController extends AbstractController
     #[Route('/new', name: 'app_player_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, SessionRepository $sessionRepository): Response
     {
-        $codeSession = $request->request->get('sessionCode');
+        $codeSession = $request->query->get('sessionCode');
 
-        if ($sessionRepository->count(['Code' => $codeSession]) === 0){
-            dump($codeSession);
-            return $this->render('index/index.html.twig', [
-                'sessionCode' => $codeSession,
-            ]);
+        if ($sessionRepository->SessionExistByCode($codeSession) == false){
+            return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
         }
     
         $player = new Player();
+        $player->setSession($sessionRepository->getSession($codeSession));
+        $player->setDateInscription(new \DateTime());
+        $player->setScore(0);
+        $player->setTemps(new \DateTime('00:00:00'));
         $form = $this->createForm(PlayerType::class, $player);
         $form->handleRequest($request);
 
@@ -44,12 +45,15 @@ final class PlayerController extends AbstractController
             $entityManager->persist($player);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_player_index', [], Response::HTTP_SEE_OTHER);
+            $request->getSession()->set('player_id', $player->getId());
+
+            return $this->redirectToRoute('app_player_show', ["id"=>$player->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('player/new.html.twig', [
             'player' => $player,
             'form' => $form,
+            'sessionCode',$codeSession,
         ]);
     }
 

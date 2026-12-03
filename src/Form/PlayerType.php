@@ -3,9 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Player;
-use App\Entity\Session;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,13 +14,6 @@ class PlayerType extends AbstractType
     {
         $builder
             ->add('Pseudo')
-            ->add('date_inscription')
-            ->add('temps')
-            ->add('SScore')
-            ->add('session', EntityType::class, [
-                'class' => Session::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 

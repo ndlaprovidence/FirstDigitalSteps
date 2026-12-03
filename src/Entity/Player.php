@@ -24,7 +24,7 @@ class Player
     private ?\DateTime $temps = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $SScore = null;
+    private ?int $Score = null;
 
     #[ORM\ManyToOne(inversedBy: 'players')]
     #[ORM\JoinColumn(nullable: true)]
@@ -71,14 +71,14 @@ class Player
         return $this;
     }
 
-    public function getSScore(): ?int
+    public function getScore(): ?int
     {
-        return $this->SScore;
+        return $this->Score;
     }
 
-    public function setSScore(?int $SScore): static
+    public function setScore(?int $Score): static
     {
-        $this->SScore = $SScore;
+        $this->Score = $Score;
 
         return $this;
     }

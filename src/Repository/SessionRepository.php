@@ -16,8 +16,12 @@ class SessionRepository extends ServiceEntityRepository
         parent::__construct($registry, Session::class);
     }
 
-    public function countSessionByCode(string $Code){
-        return 0;
+    public function SessionExistByCode(string $Code){
+        return $this->count(['Code' => $Code]) != 0;
+    }
+
+    public function getSession(string $Code){
+       return $this->findOneBy(['Code' => $Code]);
     }
 //    /**
 //     * @return Session[] Returns an array of Session objects
