@@ -91,4 +91,12 @@ final class SessionController extends AbstractController
 
         return $this->redirectToRoute('app_session_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/{Code:session}/leave', name: 'app_session_leave', methods: ['POST'])]
+    public function leave(Request $request): Response
+    {
+        $request->getSession()->set('session_code', '');
+
+        return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
+    }
 }

@@ -53,13 +53,14 @@
                     <li class="nav-item">
                     <a class="nav-link" aria-current="page" href={{ path(name="app_diapo") }}>{{"Diaporama"|trans}}</a>
                     </li>
-                    {% if app.session.get("session_code") === "" %}
+                    {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
+                    {% if codeSession === "" %}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_session_new') }}">{{'Create session'|trans}}</a>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ path('app_session_show', {"Code" : app.session.get("session_code")}) }}">{{'Show session'|trans}}</a>
+                            <a class="nav-link" href="{{ path('app_session_show', {"Code" : codeSession}) }}">{{'Show session'|trans}}</a>
                         </li>
                     {% endif %}
                 </ul>

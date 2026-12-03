@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_session_leave', {'Code': session.Code}) }}" onsubmit="return confirm('Are you sure you want to leave this session, all progession will be lost ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ session.id) }}">
+    <button class="btn">Leave Session</button>
+</form>
