@@ -30,11 +30,21 @@ final class SessionController extends AbstractController
         $form = $this->createForm(SessionType::class, $session);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($session);
-            $entityManager->flush();
+        if ($request->isMethod('GET')) {
+            $sessionCode = trim($request->getSession()->get('session_code'));
+            if ($sessionCode !== '') {
+                return $this->redirectToRoute('app_session_show', ['Code'=>$sessionCode], Response::HTTP_SEE_OTHER);
+            }
+        } else if ($form->isSubmitted() && $form->isValid()) {
+            $sessionCode = trim($request->getSession()->get('session_code'));
+            if ($sessionCode === '') {
+                $entityManager->persist($session);
+                $entityManager->flush();
 
-            return $this->redirectToRoute('app_session_show', ['Code'=>$session->getCode()], Response::HTTP_SEE_OTHER);
+                $request->getSession()->set('session_code', $session->getCode());
+
+                return $this->redirectToRoute('app_session_show', ['Code'=>$session->getCode()], Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->render('session/new.html.twig', [
@@ -51,7 +61,7 @@ final class SessionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_session_edit', methods: ['GET', 'POST'])]
+    #[Route('/{Code:session}/edit', name: 'app_session_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Session $session, EntityManagerInterface $entityManager): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
@@ -70,7 +80,7 @@ final class SessionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_session_delete', methods: ['POST'])]
+    #[Route('/{Code:session}', name: 'app_session_delete', methods: ['POST'])]
     public function delete(Request $request, Session $session, EntityManagerInterface $entityManager): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
