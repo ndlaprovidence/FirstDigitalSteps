@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file source-language="en" target-language="fr" datatype="plaintext" original="file.ext">
+  <file source-language="fr" target-language="fr" datatype="plaintext" original="file.ext">
     <header>
       <tool tool-id="symfony" tool-name="Symfony"/>
     </header>
@@ -92,6 +92,18 @@
       <trans-unit id="C9iflOq" resname="Welcome!">
         <source>Welcome!</source>
         <target>Bienvenue!</target>
+      </trans-unit>
+      <trans-unit id="vq4cbRd" resname="Session">
+        <source>Session</source>
+        <target>Session</target>
+      </trans-unit>
+      <trans-unit id="vci9HOQ" resname="back to list">
+        <source>back to list</source>
+        <target>Retour à la liste</target>
+      </trans-unit>
+      <trans-unit id="YJ.vpih" resname="Show session">
+        <source>Show session</source>
+        <target>Afficher la session</target>
       </trans-unit>
     </body>
   </file>
