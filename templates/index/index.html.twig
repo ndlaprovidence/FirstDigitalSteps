@@ -22,6 +22,19 @@
     <center>Les questions sont regroupées en plusieurs parties qui chacune à des diaporama pour revoir les notions importantes</center>
 </div>
 <div class="d-grid gap-2 col-6 mx-auto">
-    Présentation du site + Tuto
+    <div>Présentation du site + Tuto</div>
+    <form method="GET" class="d-flex flex-column align-content-center" action="{{ path(name="app_player_new") }}">
+        <div class="col-auto">
+            <label for="sessionCode" class="col-form-label">{{"Join session"|trans}}</label>
+        </div>
+        <div class="d-flex flex-row g-3">
+            <div class="col-auto">
+                <input type="text" id="sessionCode" name="sessionCode" class="form-control">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">{{"Join"|trans}}</button>
+            </div>
+        </div>    
+    </form>    
 </div>
 {% endblock %}

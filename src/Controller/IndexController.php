@@ -16,7 +16,6 @@ final class IndexController extends AbstractController
         dump($request->getSession()->all());
         return $this->render('index/index.html.twig', [
             'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
-            'code_session'=>trim($request->getSession()->get('session_code'))
         ]);
     }
 }

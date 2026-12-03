@@ -42,7 +42,7 @@
                         <li><a class="dropdown-item" href="{{ path('app_question_index') }}">{{'Question'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_answer_index') }}">{{'Answer'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_session_index') }}">{{'Session'|trans}}</a></li>
-                        {# <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li> #}
+                        <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li>
                         {% if is_granted('ROLE_SUPER_ADMIN') %}
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('app_user_index') }}">{{'Users'|trans}}</a></li>

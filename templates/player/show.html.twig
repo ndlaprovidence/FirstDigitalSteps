@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Player{% endblock %}
+
+{% block body %}
+    <h1>Player</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ player.id }}</td>
+            </tr>
+            <tr>
+                <th>Pseudo</th>
+                <td>{{ player.Pseudo }}</td>
+            </tr>
+            <tr>
+                <th>Date_inscription</th>
+                <td>{{ player.dateInscription ? player.dateInscription|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Temps</th>
+                <td>{{ player.temps ? player.temps|date('H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>SScore</th>
+                <td>{{ player.SScore }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_player_index') }}">back to list</a>
+
+    <a href="{{ path('app_player_edit', {'id': player.id}) }}">edit</a>
+
+    {{ include('player/_delete_form.html.twig') }}
+{% endblock %}
