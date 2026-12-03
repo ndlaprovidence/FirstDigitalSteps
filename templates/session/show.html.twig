@@ -1,18 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Session{% endblock %}
+{% block title %}{{"Session"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Session</h1>
+    <h1>{{"Session"|trans}}</h1>
 
     <table class="table">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th>{{"Id"|trans}}</th>
                 <td>{{ session.id }}</td>
             </tr>
             <tr>
-                <th>Code</th>
+                <th>{{"Code"|trans}}</th>
                 <td>{{ session.Code }}</td>
             </tr>
         </tbody>
@@ -20,10 +20,15 @@
 
 
     {% if is_granted('ROLE_ADMIN') %}
-        <a href="{{ path('app_session_index') }}">back to list</a>
+        <a href="{{ path('app_session_index') }}">{{"back to list"|trans}}</a>
 
-        <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">edit</a>
+        <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">{{"edit"|trans}}</a>
 
         {{ include('session/_delete_form.html.twig') }}
+    {% endif %}
+
+    {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
+    {% if codeSession !== "" %}
+        {{ include('session/_leave_form.html.twig') }}
     {% endif %}
 {% endblock %}
