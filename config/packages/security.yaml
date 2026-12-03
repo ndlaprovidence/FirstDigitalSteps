@@ -39,7 +39,7 @@ security:
         - { path: ^/user, roles: ROLE_ADMIN }
         - { path: ^/image, roles: ROLE_ADMIN }
         - { path: ^/credit, roles: ROLE_ADMIN }
-        - { path: ^/theme, roles: ROLE_ADMIN }
+        - { path: ^/theme/new, roles: ROLE_ADMIN }
         - { path: ^/slide, roles: ROLE_ADMIN }
         - { path: ^/slide/show, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
