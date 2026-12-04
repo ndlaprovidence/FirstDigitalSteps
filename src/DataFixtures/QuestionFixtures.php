@@ -22,6 +22,7 @@ class QuestionFixtures extends Fixture implements DependentFixtureInterface
                 'text' => 'Comment ce connecter au domaine ?',
                 'explication' => 'Pour se connecter au domaine, il faut utiliser les identifiants fournis par l\'administrateur du réseau. Assurez-vous d\'être connecté à l\'ordinateur du lycée et entrez votre nom d\'utilisateur et mot de passe lorsque vous y êtes invité.',
                 'theme' => 'Utilisation_des_ordinateurs_du_lycée',
+                'reference' => 'question_1',
             ],
         ];
 
@@ -32,6 +33,7 @@ class QuestionFixtures extends Fixture implements DependentFixtureInterface
                 ->setText($questionData['text'])
                 ->setExplication($questionData['explication'])
                 ->setTheme($theme);
+                $this->addReference($questionData['reference'], $question);
 
             $manager->persist($question);
         }
