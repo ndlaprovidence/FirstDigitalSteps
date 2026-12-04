@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Image{% endblock %}
+
+{% block body %}
+    <h1>Image</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ image.id }}</td>
+            </tr>
+            <tr>
+                <th>Path</th>
+                <td>{{ image.path }}</td>
+            </tr>
+            <tr>
+                <th>Aperçu</th>
+                <td>
+                    <img
+                        src="{{ asset('uploads/slides/' ~ image.path) }}"
+                        alt="Image {{ image.id }}"
+                        style="max-width: 100%; max-height: 400px; object-fit: contain;"
+                    >
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_image_index') }}">back to list</a>
+
+
+    {{ include('image/_delete_form.html.twig') }}
+{% endblock %}
