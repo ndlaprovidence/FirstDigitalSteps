@@ -16,6 +16,9 @@ class PlayerRepository extends ServiceEntityRepository
         parent::__construct($registry, Player::class);
     }
 
+    public function PlayerExistById(int $id){
+        return $this->count(['id' => $id]) != 0;
+    }
 //    /**
 //     * @return Player[] Returns an array of Player objects
 //     */

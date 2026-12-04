@@ -68,7 +68,7 @@ final class SessionController extends AbstractController
                 'session' => $session,
                 'role' => "owner"
             ]);
-        } else if ( $player_id != "" ){
+        } else if ( $playerRepository->PlayerExistById($player_id) ){
             $player = $playerRepository->findOneBy(["id"=>$player_id]);
 
             $session = $player->getSession();
@@ -78,13 +78,28 @@ final class SessionController extends AbstractController
                 'role' => "player"
             ]);
         } else {
+            return $this->redirectToRoute('app_session_leave', [], Response::HTTP_SEE_OTHER);
+        }
+    }
+    
+    #[Route('/salon/start', name: 'app_session_start', methods: ['GET'])]
+    public function start(Request $request): Response
+    {
+        $sessionCode = trim($request->getSession()->get('session_code'));
+        
+        if ( $sessionCode != "" ){
+            return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
+        } else {
             return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
         }
     }
     
     #[Route('/salon/expulse', name: 'app_session_salon_expulse', methods: ['POST'])]
-    public function expulse(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository): Response
+    public function expulse(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository, EntityManagerInterface $entityManager): Response
     {
+        if (!$this->isCsrfTokenValid('expulse', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
         $sessionCode = trim($request->getSession()->get('session_code'));
         $playerId = $request->request->get('player_id');
         
@@ -94,9 +109,22 @@ final class SessionController extends AbstractController
 
             $player = $playerRepository->findOneBy(["id"=>$playerId]);
             
-            $session->removePlayer($player);
+            if ($session && $player && $session->getPlayers()->contains($player)) {
+                $session->removePlayer($player);
+
+                $entityManager->flush();
+            }
         }
         return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/salon/leave', name: 'app_session_leave', methods: ['GET', 'POST'])]
+    public function leave(Request $request): Response
+    {
+        $request->getSession()->set('session_code', '');
+        $request->getSession()->set('player_id', '');
+
+        return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/{Code:session}', name: 'app_session_show', methods: ['GET'])]
@@ -137,14 +165,5 @@ final class SessionController extends AbstractController
         }
 
         return $this->redirectToRoute('app_session_index', [], Response::HTTP_SEE_OTHER);
-    }
-
-    #[Route('/{Code:session}/leave', name: 'app_session_leave', methods: ['POST'])]
-    public function leave(Request $request): Response
-    {
-        $request->getSession()->set('session_code', '');
-        $request->getSession()->set('player_id', '');
-
-        return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
     }
 }
