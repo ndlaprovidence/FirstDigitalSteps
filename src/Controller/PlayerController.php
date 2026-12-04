@@ -29,7 +29,7 @@ final class PlayerController extends AbstractController
     {
         $codeSession = $request->query->get('sessionCode');
 
-        if ($sessionRepository->SessionExistByCode($codeSession) == false){
+        if (!$sessionRepository->SessionExistByCode($codeSession)){
             return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
         }
     
@@ -47,7 +47,7 @@ final class PlayerController extends AbstractController
 
             $request->getSession()->set('player_id', $player->getId());
 
-            return $this->redirectToRoute('app_player_show', ["id"=>$player->getId()], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('player/new.html.twig', [

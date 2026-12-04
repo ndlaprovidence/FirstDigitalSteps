@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Session;
 use App\Form\SessionType;
 use App\Repository\SessionRepository;
+use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,7 +44,7 @@ final class SessionController extends AbstractController
 
                 $request->getSession()->set('session_code', $session->getCode());
 
-                return $this->redirectToRoute('app_session_show', ['Code'=>$session->getCode()], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
             }
         }
 
@@ -52,10 +53,56 @@ final class SessionController extends AbstractController
             'form' => $form,
         ]);
     }
+    
+    #[Route('/salon', name: 'app_session_salon', methods: ['GET'])]
+    public function salon(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository): Response
+    {
+        $sessionCode = trim($request->getSession()->get('session_code'));
+        $player_id = trim($request->getSession()->get('player_id'));
+        
+        if ( $sessionCode != "" ){
+
+            $session = $sessionRepository->findOneBy(["Code"=>$sessionCode]);
+            
+            return $this->render('session/salon.html.twig', [
+                'session' => $session,
+                'role' => "owner"
+            ]);
+        } else if ( $player_id != "" ){
+            $player = $playerRepository->findOneBy(["id"=>$player_id]);
+
+            $session = $player->getSession();
+            
+            return $this->render('session/salon.html.twig', [
+                'session' => $session,
+                'role' => "player"
+            ]);
+        } else {
+            return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
+        }
+    }
+    
+    #[Route('/salon/expulse', name: 'app_session_salon_expulse', methods: ['POST'])]
+    public function expulse(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository): Response
+    {
+        $sessionCode = trim($request->getSession()->get('session_code'));
+        $playerId = $request->request->get('player_id');
+        
+        if ( $sessionCode != "" && $playerId != "" ){
+
+            $session = $sessionRepository->findOneBy(["Code"=>$sessionCode]);
+
+            $player = $playerRepository->findOneBy(["id"=>$playerId]);
+            
+            $session->removePlayer($player);
+        }
+        return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
+    }
 
     #[Route('/{Code:session}', name: 'app_session_show', methods: ['GET'])]
     public function show(Session $session): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('session/show.html.twig', [
             'session' => $session,
         ]);
@@ -96,6 +143,7 @@ final class SessionController extends AbstractController
     public function leave(Request $request): Response
     {
         $request->getSession()->set('session_code', '');
+        $request->getSession()->set('player_id', '');
 
         return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
     }

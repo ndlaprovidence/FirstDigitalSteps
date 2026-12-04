@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{"Session"|trans}}{% endblock %}
+
+{% block body %}
+    <h1>{{"Session"|trans}}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>{{"Id"|trans}}</th>
+                <td>{{ session.id }}</td>
+            </tr>
+            <tr>
+                <th>{{"Code"|trans}}</th>
+                <td>{{ session.Code }}</td>
+            </tr>
+                <tr>
+                    <th>{{"player"|trans}}</th>
+                    {% if role == "player" %}
+                        <td class="d-flex flex-row gap-3">
+                            {% for player in session.players %}
+                                <p>{{ player.pseudo }}</p>
+                            {% else %}
+                                {{"no player found"|trans}}
+                            {% endfor %}
+                        </td>
+                    {% else %}
+                        <form action="{{ path('app_session_salon_expulse') }}" class="d-flex flex-row gap-3">
+                            <td class="d-flex flex-row gap-3">
+                            {% for player in session.players %}
+                                <div class="d-flex flex-row gap-1">
+                                    <p>{{ player.pseudo }}</p>
+                                    <input type="hidden" id="player_id" name="player_id" value="{{ player.id }}">
+                                    <button type="submit" class="btn btn-danger">X</button>
+                                </div>
+                            {% else %}
+                                {{"no player join"|trans}}
+                            {% endfor %}
+                            </td>
+                        </form>
+                    {% endif %}
+                </tr>
+        </tbody>
+    </table>
+
+    {% if session is not empty %}
+        {{ include('session/_leave_form.html.twig') }}
+    {% endif %}
+{% endblock %}

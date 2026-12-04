@@ -15,20 +15,23 @@
                 <th>{{"Code"|trans}}</th>
                 <td>{{ session.Code }}</td>
             </tr>
+                <tr>
+                    <th>{{"player"|trans}}</th>
+                    <td>
+                        {% for player in session.players %}
+                            {{ player.pseudo }} 
+                        {% else %}
+                            {{"no player found"|trans}}
+                        {% endfor %}
+                    </td>
+                </tr>
         </tbody>
     </table>
 
 
-    {% if is_granted('ROLE_ADMIN') %}
-        <a href="{{ path('app_session_index') }}">{{"back to list"|trans}}</a>
+    <a href="{{ path('app_session_index') }}">{{"back to list"|trans}}</a>
 
-        <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">{{"edit"|trans}}</a>
+    <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">{{"edit"|trans}}</a>
 
-        {{ include('session/_delete_form.html.twig') }}
-    {% endif %}
-
-    {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
-    {% if codeSession !== "" %}
-        {{ include('session/_leave_form.html.twig') }}
-    {% endif %}
+    {{ include('session/_delete_form.html.twig') }}
 {% endblock %}
