@@ -108,7 +108,7 @@ final class SlideController extends AbstractController
                 continue;
             }
 
-            $filename = bin2hex(random_bytes(16)).'.'.($file->guessExtension() ?? 'img');
+            $filename =$file->getClientOriginalName();
             $file->move($uploadDirectory, $filename);
 
             $image = (new Image())
