@@ -24,6 +24,9 @@ class Session
     #[ORM\OneToMany(targetEntity: Player::class, mappedBy: 'session', orphanRemoval: true)]
     private Collection $players;
 
+    #[ORM\Column]
+    private ?bool $joinable = null;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
@@ -72,6 +75,18 @@ class Session
                 $player->setSession(null);
             }
         }
+
+        return $this;
+    }
+
+    public function isJoinable(): ?bool
+    {
+        return $this->joinable;
+    }
+
+    public function setJoinable(bool $joinable): static
+    {
+        $this->joinable = $joinable;
 
         return $this;
     }

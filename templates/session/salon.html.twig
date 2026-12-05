@@ -23,25 +23,33 @@
                 <h2 class="h5 m-0">{{ "player"|trans }}</h2>
 
                 {% if role == 'player' %}
-                    <ul class="list-unstyled d-flex flex-wrap gap-2 m-0">
+                    <ul class="list-unstyled d-flex flex-wrap gap-2 m-0"
+                        id="list-user"
+                        data-prototype='<li class="border rounded px-3 py-2" id="player_[id]"><span data-pseudo></span></li>'>
                         {% for player in session.players %}
-                            <li class="border rounded px-3 py-2">{{ player.pseudo }}</li>
-                        {% else %}
-                            <li class="text-body-secondary">{{ "no player found"|trans }}</li>
+                            <li class="border rounded px-3 py-2" id="player_{{ player.id }}">
+                                <span data-pseudo>{{ player.pseudo }}</span>
+                            </li>
                         {% endfor %}
+                        <li class="text-body-secondary" id="no-data" {% if session.players|length > 0 %}hidden{% endif %}>
+                            {{ "no player found"|trans }}
+                        </li>
                     </ul>
                 {% else %}
                     <form action="{{ path('app_session_salon_expulse') }}" method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token('expulse') }}">
-                        <ul class="list-unstyled d-flex flex-wrap gap-2 m-0">
+                        <ul class="list-unstyled d-flex flex-wrap gap-2 m-0"
+                            id="list-user"
+                            data-prototype='<li class="d-flex align-items-center gap-2 border rounded p-2" id="player_[id]"><span data-pseudo></span><button type="submit" name="player_id" value="[id]" class="btn btn-sm btn-outline-danger">X</button></li>'>
                             {% for player in session.players %}
-                                <li class="d-flex align-items-center gap-2 border rounded p-2">
-                                    <span>{{ player.pseudo }}</span>
+                                <li class="d-flex align-items-center gap-2 border rounded p-2" id="player_{{ player.id }}">
+                                    <span data-pseudo>{{ player.pseudo }}</span>
                                     <button type="submit" name="player_id" value="{{ player.id }}" class="btn btn-sm btn-outline-danger">X</button>
                                 </li>
-                            {% else %}
-                                <li class="text-body-secondary">{{ "no player join"|trans }}</li>
                             {% endfor %}
+                            <li class="text-body-secondary" id="no-data" {% if session.players|length > 0 %}hidden{% endif %}>
+                                {{ "no player join"|trans }}
+                            </li>
                         </ul>
                     </form>
                 {% endif %}
@@ -63,13 +71,60 @@
     </div>
 
 </div>
-{% if session is not empty %}
-    <script>
-        const eventSource = new EventSource("{{ mercure('https://localhost:8000/salon/{session.id}')|escape('js') }}");
-        eventSource.onmessage = event => {
-            // Will be called every time an update is published by the server
-            console.log(JSON.parse(event.data));
-        }
-    </script>
+
+{% set topics = ['session_' ~ session.Code] %}
+{% if role == 'player' %}
+    {% set topics = topics|merge(['session_player_' ~ app.session.get('player_id')]) %}
 {% endif %}
+<script>
+    const eventSource = new EventSource("{{ mercure(topics)|escape('js') }}");
+    const list = document.querySelector('#list-user');
+    const noData = document.querySelector('#no-data');
+
+    // Cache le message s'il y a au moins un joueur, l'affiche sinon
+    function updateNoData() {
+        noData.hidden = list.querySelector('li[id^="player_"]') !== null;
+    }
+
+    function redirectHome() {
+        eventSource.close();
+        window.location.href = "{{ path('app_index')|escape('js') }}";
+    }
+
+    eventSource.onmessage = event => {
+        if (event.data === 'refresh') {
+            window.location.reload();
+            return;
+        }
+
+        if (event.data === 'expulsed') {
+            redirectHome();
+            return;
+        }
+
+        const { action } = JSON.parse(event.data);
+
+        if (action.type === 'join') {
+            if (document.getElementById(`player_${action.id}`)) return;
+
+            const template = document.createElement('template');
+            template.innerHTML = list.dataset.prototype.replaceAll('[id]', Number(action.id));
+
+            const item = template.content.firstElementChild;
+            item.querySelector('[data-pseudo]').textContent = action.pseudo;
+
+            list.insertBefore(item, noData);
+            updateNoData();
+            // console.log('user join', action.pseudo);
+        } else if (action.type === 'leave') {
+            document.getElementById(`player_${action.id}`)?.remove();
+            updateNoData();
+            // console.log('user leave', action.id);
+        } else if (action.type === 'expulsed') {
+            redirectHome();
+        } else {
+            console.log(action);
+        }
+    };
+</script>
 {% endblock %}
