@@ -63,4 +63,13 @@
     </div>
 
 </div>
+{% if session is not empty %}
+    <script>
+        const eventSource = new EventSource("{{ mercure('https://localhost:8000/salon/{session.id}')|escape('js') }}");
+        eventSource.onmessage = event => {
+            // Will be called every time an update is published by the server
+            console.log(JSON.parse(event.data));
+        }
+    </script>
+{% endif %}
 {% endblock %}
