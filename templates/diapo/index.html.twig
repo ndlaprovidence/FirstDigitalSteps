@@ -5,19 +5,18 @@
 {% block body %}
 <style>
     .theme-link {
-        display: flex;
-        min-height: 180px;
-        align-items: center;
-        justify-content: center;
+        min-height: 100px;
         font-size: 2rem;
-        text-decoration: none;
-    }
+    } 
 </style>
-<div class="d-grid gap-2 col-6 mx-auto">
-    {% for theme in themes %}
-        <a class="btn-solid theme-primary theme-link" href="{{ path('app_theme_next', {id: theme.id}) }}">{{ theme.title }}</a>
-    {% else %}
-        <p>Aucun thème disponible pour le moment.</p>
-    {% endfor %}
+<div class="d-flex flex-column">
+    <h1 class="text-center">{{"Thème"|trans}}</h1>
+    <div class="card d-grid gap-2 col-6 mx-auto">
+        {% for theme in themes %}
+            <a class="btn-solid theme-primary theme-link d-flex justify-content-center align-items-center text-decoration-none" href="{{ path('app_theme_next', {id: theme.id}) }}">{{ theme.title }}</a>
+        {% else %}
+            <p>{{"no theme found"|trans}}</p>
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}

@@ -68,7 +68,7 @@ final class SessionController extends AbstractController
                 'session' => $session,
                 'role' => "owner"
             ]);
-        } else if ( $playerRepository->PlayerExistById($player_id) ){
+        } else if ( $sessionCode != "" && $playerRepository->PlayerExistById($player_id) ){
             $player = $playerRepository->findOneBy(["id"=>$player_id]);
 
             $session = $player->getSession();
