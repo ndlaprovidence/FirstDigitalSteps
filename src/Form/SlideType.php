@@ -22,7 +22,7 @@ class SlideType extends AbstractType
             ->add('Position')
             ->add('Image', EntityType::class, [
                 'class' => Image::class,
-                'choice_label' => 'id',
+                'choice_label' => 'path',
                 'label' => 'Images (facultatif)',
                 'multiple' => true,
                 'required' => false,
@@ -43,11 +43,6 @@ class SlideType extends AbstractType
             ])
             ->add('creditAuthor', TextType::class, [
                 'label' => 'Auteur des images envoyées',
-                'mapped' => false,
-                'required' => false,
-            ])
-            ->add('creditSource', TextType::class, [
-                'label' => 'Source des images (facultatif)',
                 'mapped' => false,
                 'required' => false,
             ])
