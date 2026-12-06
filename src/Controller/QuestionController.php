@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Question;
+use App\Entity\Theme;
 use App\Form\QuestionType;
 use App\Repository\QuestionRepository;
+use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,6 +16,58 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/question')]
 final class QuestionController extends AbstractController
 {
+    #[Route('/next/{id}/{index}', name: 'app_question_next', requirements: ['id' => '\d+','index' => '\d+'], methods: ['GET','POST'])]
+    public function next(Request $request, PlayerRepository $playerRepository,Theme $theme, int $index = 1): Response
+    {
+        $playerId = trim($request->getSession()->get('player_id'));
+
+        $sessionStart = $playerRepository->PlayerExistById($playerId) != "" ? $playerRepository->getPlayerSession($playerId)->isStart() : false ;
+        if ( !$sessionStart ){
+            return $this->redirectToRoute('app_diapo_next', [
+                'id' => $theme->getId(),
+                'index' => 0,
+            ]);
+        }
+
+        $questions = $theme->getQuestions();
+        $question = $questions === false ? [] : $questions->toArray();
+        $questionCount = count($question);
+
+        if ($questionCount === 0) {
+            return $this->render('question/start.html.twig', [
+                'theme' => $theme,
+                'question' => null,
+            ]);
+        }
+        
+        $questionIndex = $index;
+
+        if ($request->isMethod('POST')) {
+
+            dump("answer");
+            $selectAnswer = $request->request->get('selected_answer');
+            $explication = $questions[ $questionIndex - 1 ]->getExplication();
+
+            return $this->render('question/start.html.twig', [
+                'theme' => $theme,
+                'question' => $questions[ $questionIndex -1 ],
+                'questionCount' => $questionCount,
+                'questionIndex' => $index,
+                'select_answer' => $selectAnswer,
+                'explication' => $explication,
+            ]);
+        }
+
+        dump($request->getMethod());
+
+        return $this->render('question/start.html.twig', [
+            'theme' => $theme,
+            'question' => $questions[ $questionIndex -1 ],
+            'questionCount' => $questionCount,
+            'questionIndex' => $questionIndex,
+        ]);
+    }
+
     #[Route(name: 'app_question_index', methods: ['GET'])]
     public function index(QuestionRepository $questionRepository): Response
     {

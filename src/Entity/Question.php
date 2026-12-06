@@ -23,7 +23,6 @@ class Question
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $explication = null;
 
-
     #[ORM\ManyToOne(inversedBy: 'questions')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Theme $theme = null;

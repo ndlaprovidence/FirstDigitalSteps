@@ -19,6 +19,10 @@ class PlayerRepository extends ServiceEntityRepository
     public function PlayerExistById(int $id){
         return $this->count(['id' => $id]) != 0;
     }
+    
+    public function getPlayerSession(string $id){
+       return $this->findOneBy(['id' => $id])->getSession();
+    }
 //    /**
 //     * @return Player[] Returns an array of Player objects
 //     */

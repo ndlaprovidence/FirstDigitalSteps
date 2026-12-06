@@ -26,7 +26,7 @@ final class ThemeController extends AbstractController
     #[Route('/select', name: 'app_theme_select')]
     public function select(ThemeRepository $themeRepository): Response
     {
-        return $this->render('theme/start.html.twig', [
+        return $this->render('theme/select.html.twig', [
             'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
         ]);
     }

@@ -30,6 +30,17 @@ class SessionRepository extends ServiceEntityRepository
         }
        return $this->findOneBy(['Code' => $Code])->isJoinable();
     }
+    
+    public function SessionHavePlayer(string $Code){
+        if (!$this->SessionExistByCode($Code)){
+            return false;
+        }
+        return $this->findOneBy(['Code' => $Code])->getPlayers()->count() != 0;
+    }
+    
+    public function SessionValide(string $Code){
+        return $this->SessionHavePlayer($Code) && !$this->getSession($Code)->isStart();
+    }
 
 //    /**
 //     * @return Session[] Returns an array of Session objects

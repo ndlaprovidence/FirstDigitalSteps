@@ -62,7 +62,7 @@ final class SessionController extends AbstractController
         $sessionCode = trim($request->getSession()->get('session_code'));
         $player_id = trim($request->getSession()->get('player_id'));
         
-        if ( $sessionCode != "" ){
+        if ( $sessionCode != "" && $sessionRepository->SessionExistByCode($sessionCode) ){
 
             $session = $sessionRepository->findOneBy(["Code"=>$sessionCode]);
             
@@ -87,14 +87,14 @@ final class SessionController extends AbstractController
     }
     
     #[Route('/salon/start', name: 'app_session_start', methods: ['POST'])]
-    public function start(Request $request, SessionRepository $sessionRepository, EntityManagerInterface $entityManager, HubInterface $hub): Response
+    public function start(Request $request, SessionRepository $sessionRepository, EntityManagerInterface $entityManager, HubInterface $hub, SessionLeaver $leaver): Response
     {
         if (!$this->isCsrfTokenValid('start_session', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException();
         }
         $sessionCode = trim($request->getSession()->get('session_code'));
         
-        if ( $sessionRepository->SessionExistByCode($sessionCode) ){
+        if ( $sessionRepository->SessionHavePlayer($sessionCode) ) {
 
             $session = $sessionRepository->getSession($sessionCode);
 
@@ -111,10 +111,11 @@ final class SessionController extends AbstractController
             );
             $hub->publish($update);
             
-            return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
-        } else {
+        } else if ( !$sessionRepository->SessionExistByCode($sessionCode) ) {
+            $leaver->leave($request->getSession());
             return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);
         }
+        return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
     }
     
     #[Route('/salon/expulse', name: 'app_session_salon_expulse', methods: ['POST'])]

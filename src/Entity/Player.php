@@ -30,6 +30,12 @@ class Player
     #[ORM\JoinColumn(nullable: true)]
     private ?Session $session = null;
 
+    #[ORM\Column()]
+    private ?int $themeProgress = null;
+
+    #[ORM\Column()]
+    private ?int $questionProgress = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -91,6 +97,30 @@ class Player
     public function setSession(?Session $session): static
     {
         $this->session = $session;
+
+        return $this;
+    }
+
+    public function getThemeProgress(): ?int
+    {
+        return $this->themeProgress;
+    }
+
+    public function setThemeProgress(int $themeProgress): static
+    {
+        $this->themeProgress = $themeProgress;
+
+        return $this;
+    }
+
+    public function getQuestionProgress(): ?int
+    {
+        return $this->questionProgress;
+    }
+
+    public function setQuestionProgress(int $questionProgress): static
+    {
+        $this->questionProgress = $questionProgress;
 
         return $this;
     }

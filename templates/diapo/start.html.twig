@@ -41,6 +41,11 @@
                     href="{{ path('app_diapo_next', {id: theme.id, index: nextIndex}) }}">
                         {{ "Next"|trans }}
                     </a>
+                {% elseif inStartedSession %}
+                    <a class="btn btn-primary btn-lg"
+                    href="{{ path('app_question_next', {id: theme.id, index: 1}) }}">
+                        {{ "Start Question"|trans }}
+                    </a>
                 {% endif %}
             </div>
 
