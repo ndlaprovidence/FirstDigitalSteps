@@ -17,12 +17,13 @@ final class StartController extends AbstractController
     #[Route('/start', name: 'app_diapo_start', methods: ['GET'])]
     public function start(ThemeRepository $themeRepository): Response
     {
-        $theme = $themeRepository->findOneById(1);
+        $themes = $themeRepository->findAll();
 
-        if ($theme === null) {
+        if ($themes === null) {
             throw $this->createNotFoundException('Aucun thème disponible.');
         }
 
+        $theme = $themes[0];
         return $this->redirectToRoute('app_diapo_next', [
             'id' => $theme->getId(),
             'index' => 0,
@@ -36,6 +37,12 @@ final class StartController extends AbstractController
 
         $sessionStart = $playerRepository->PlayerExistById($playerId) != "" ? $playerRepository->getPlayerSession($playerId)->isStart() : false ;
 
+        $canStartQuiz = false;
+        if ( $sessionStart ){
+            $player = $playerRepository->getPlayerById($playerId);
+            $canStartQuiz = $player && !in_array($theme->getId(), $player->getCompletedThemes(), true);
+        }
+
         $slideShow = $theme->getSlideShows()->first();
         $slides = $slideShow === false ? [] : $slideShow->getSlides()->toArray();
         usort($slides, static fn (Slide $left, Slide $right): int => $left->getPosition() <=> $right->getPosition());
@@ -45,11 +52,11 @@ final class StartController extends AbstractController
             return $this->render('diapo/start.html.twig', [
                 'theme' => $theme,
                 'slide' => null,
-                'inStartedSession' => $sessionStart
+                'canStartQuiz' => $canStartQuiz,
             ]);
         }
 
-        $slideIndex = $index;
+        $slideIndex = max(1, min($index, $slideCount));
 
         return $this->render('diapo/start.html.twig', [
             'theme' => $theme,
@@ -57,7 +64,7 @@ final class StartController extends AbstractController
             'slideIndex' => $slideIndex,
             'previousIndex' => $slideIndex === 0 ? null :  $slideIndex - 1,
             'nextIndex' => $slideIndex === $slideCount ? null : $slideIndex + 1,
-            'inStartedSession' => $sessionStart
+            'canStartQuiz' => $canStartQuiz,
         ]);
     }
 }

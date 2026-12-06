@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Theme;
 use App\Form\ThemeType;
 use App\Repository\ThemeRepository;
+use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,10 +25,28 @@ final class ThemeController extends AbstractController
     }
 
     #[Route('/select', name: 'app_theme_select')]
-    public function select(ThemeRepository $themeRepository): Response
+    public function select(Request $request, ThemeRepository $themeRepository, PlayerRepository $playerRepository): Response
     {
+        $playerId = trim($request->getSession()->get('player_id'));
+        $sessionStart = $playerRepository->PlayerExistById($playerId) != "" ? $playerRepository->getPlayerSession($playerId)->isStart() : false ;
+
+        if ($playerRepository->completedThemeForPlayer($playerId) == $themeRepository->count()){
+            return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if ($sessionStart){
+            $completed = $playerRepository->getPlayerById($playerId)->getCompletedThemes();
+            return $this->render('theme/select.html.twig', [
+                'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
+                'completedThemes' => $completed,
+                'currentThemeId' => $themeRepository->findCurrentThemeId($completed),
+                'ordered' => true,
+            ]);
+        }
+
         return $this->render('theme/select.html.twig', [
             'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
+            'ordered' => false,
         ]);
     }
 

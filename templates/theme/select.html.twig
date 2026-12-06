@@ -9,12 +9,30 @@
 
     <div class="d-flex flex-wrap justify-content-center gap-4">
         {% for theme in themes %}
-            <div class="card col-12 col-md-5 col-lg-3 text-center">
+            {% if ordered %}
+                {% if theme.id in completedThemes %}
+                    {% set state = 'done' %}
+                {% elseif theme.id == currentThemeId %}
+                    {% set state = 'current' %}
+                {% else %}
+                    {% set state = 'locked' %}
+                {% endif %}
+            {% else %}
+                {% set state = 'current' %}
+            {% endif %}
+
+            <div class="card col-12 col-md-5 col-lg-3 text-center {{ state == 'locked' ? 'opacity-50' : '' }}">
                 <div class="card-body d-flex flex-column justify-content-between gap-3">
-                    <a href="{{ path('app_diapo_next', {id: theme.id}) }}"
-                       class="btn btn-primary btn-lg d-flex justify-content-center align-items-center py-4 fs-2">
-                        {{ theme.title }}
-                    </a>
+                    {% if state == 'locked' %}
+                        <span class="btn btn-secondary btn-lg disabled d-flex justify-content-center align-items-center py-4 fs-2" aria-disabled="true">
+                            {{ theme.title }}
+                        </span>
+                    {% else %}
+                        <a href="{{ path('app_diapo_next', {id: theme.id}) }}"
+                        class="btn {{ state == 'done' ? 'btn-success' : 'btn-primary' }} btn-lg d-flex justify-content-center align-items-center py-4 fs-2">
+                            {{ theme.title }}
+                        </a>
+                    {% endif %}
                     <p class="text-body-secondary m-0">{{ theme.description }}</p>
                 </div>
             </div>

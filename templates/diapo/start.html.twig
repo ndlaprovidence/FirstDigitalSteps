@@ -7,8 +7,7 @@
 
     {# En-tête #}
     <header class="d-flex flex-column align-items-center gap-2">
-        <a class="btn btn-secondary align-self-start" href="{{ path('app_index') }}">{{ "Home"|trans }}</a>
-        {# <a class="btn btn-primary align-self-end" href="{{ path('app_start') }}">{{ "Play"|trans }}</a> #}
+        <a class="btn btn-secondary align-self-start" href="{{ path('app_theme_select') }}">{{ "Home"|trans }}</a>
         <h1 class="text-center m-0">{{ theme.title }}</h1>
     </header>
 
@@ -41,7 +40,7 @@
                     href="{{ path('app_diapo_next', {id: theme.id, index: nextIndex}) }}">
                         {{ "Next"|trans }}
                     </a>
-                {% elseif inStartedSession %}
+                {% elseif canStartQuiz %}
                     <a class="btn btn-primary btn-lg"
                     href="{{ path('app_question_next', {id: theme.id, index: 1}) }}">
                         {{ "Start Question"|trans }}
@@ -50,6 +49,11 @@
             </div>
 
         </main>
+    {% elseif canStartQuiz %}
+        <a class="btn btn-primary btn-lg"
+        href="{{ path('app_question_next', {id: theme.id, index: 1}) }}">
+            {{ "Start Question"|trans }}
+        </a>
     {% endif %}
 
 </div>

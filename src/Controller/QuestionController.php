@@ -7,6 +7,7 @@ use App\Entity\Theme;
 use App\Form\QuestionType;
 use App\Repository\QuestionRepository;
 use App\Repository\PlayerRepository;
+use App\Repository\AnswerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,9 +16,9 @@ use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/question')]
 final class QuestionController extends AbstractController
-{
+{    
     #[Route('/next/{id}/{index}', name: 'app_question_next', requirements: ['id' => '\d+','index' => '\d+'], methods: ['GET','POST'])]
-    public function next(Request $request, PlayerRepository $playerRepository,Theme $theme, int $index = 1): Response
+    public function next(Request $request, Theme $theme, int $index = 1, PlayerRepository $playerRepository, AnswerRepository $answerRepository, EntityManagerInterface $entityManager): Response
     {
         $playerId = trim($request->getSession()->get('player_id'));
 
@@ -28,6 +29,7 @@ final class QuestionController extends AbstractController
                 'index' => 0,
             ]);
         }
+        $player = $playerRepository->getPlayerById($playerId);
 
         $questions = $theme->getQuestions();
         $question = $questions === false ? [] : $questions->toArray();
@@ -39,13 +41,45 @@ final class QuestionController extends AbstractController
                 'question' => null,
             ]);
         }
+
+        $ThemeIndex = $player->getThemeProgress();
+
+        if ($ThemeIndex !== $theme->getId()) {
+            $player->setThemeProgress($theme->getId());
+            $player->setQuestionProgress(1);
+            $entityManager->flush();
+        }
+
+        $questionProgress = $player->getQuestionProgress();
+        
+        if ($index < $questionProgress || $index > $questionProgress + 1) {
+            return $this->redirectToRoute('app_question_next', [
+                'id' => $theme->getId(),
+                'index' => $questionProgress,
+            ]);
+        }
+
+        // Plus de question : fin du thème
+        if ($index > $questionCount) {
+            return $this->redirectToRoute('app_theme_select');
+        }
+
+        $player->setQuestionProgress($index);
+        $entityManager->flush();
         
         $questionIndex = $index;
 
         if ($request->isMethod('POST')) {
+            if ($index === $questionCount) {
+                $player->addCompletedTheme($theme->getId());
+                $entityManager->flush();
+            }
 
-            dump("answer");
             $selectAnswer = $request->request->get('selected_answer');
+            $answer = $answerRepository->findOneBy(['id' => $selectAnswer]);
+            if ($answer->isRight()){
+                $player->addScore(1);
+            }
             $explication = $questions[ $questionIndex - 1 ]->getExplication();
 
             return $this->render('question/start.html.twig', [
@@ -57,8 +91,6 @@ final class QuestionController extends AbstractController
                 'explication' => $explication,
             ]);
         }
-
-        dump($request->getMethod());
 
         return $this->render('question/start.html.twig', [
             'theme' => $theme,

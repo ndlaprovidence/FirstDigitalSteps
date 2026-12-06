@@ -15,6 +15,17 @@ class ThemeRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Theme::class);
     }
+    
+    public function findCurrentThemeId(array $completedIds): ?int
+    {
+        foreach ($this->findBy([], ['id' => 'ASC']) as $theme) {
+            if (!in_array($theme->getId(), $completedIds, true)) {
+                return $theme->getId();
+            }
+        }
+
+        return null; // tous les thèmes sont terminés
+    }
 
 //    /**
 //     * @return Theme[] Returns an array of Theme objects

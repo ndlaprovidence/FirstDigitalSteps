@@ -36,6 +36,9 @@ class Player
     #[ORM\Column()]
     private ?int $questionProgress = null;
 
+    #[ORM\Column(type: 'json', nullable: true)]
+    private ?array $completedThemes = [];
+
     public function getId(): ?int
     {
         return $this->id;
@@ -89,6 +92,13 @@ class Player
         return $this;
     }
 
+    public function addScore(?int $Score): static
+    {
+        $this->Score = $this->Score + $Score;
+
+        return $this;
+    }
+
     public function getSession(): ?Session
     {
         return $this->session;
@@ -121,6 +131,20 @@ class Player
     public function setQuestionProgress(int $questionProgress): static
     {
         $this->questionProgress = $questionProgress;
+
+        return $this;
+    }
+    
+    public function getCompletedThemes(): array
+    {
+        return $this->completedThemes ?? [];
+    }
+
+    public function addCompletedTheme(int $themeId): static
+    {
+        if (!in_array($themeId, $this->getCompletedThemes(), true)) {
+            $this->completedThemes = [...$this->getCompletedThemes(), $themeId];
+        }
 
         return $this;
     }

@@ -66,7 +66,7 @@
                     {% endif %}
                 </ul>
                 {% if app.user %}
-                    <a href="{{ logout_path() }}" class="link-light">
+                    <a href="{{ logout_path() }}" class="link-light" data-turbo="false">
                     <button type="button" class="btn btn-primary">
                         {{ "Logout"|trans }}
                     </button>

@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Session;
 use App\Form\SessionType;
+use App\Repository\ThemeRepository;
 use App\Repository\SessionRepository;
 use App\Repository\PlayerRepository;
 use App\Service\SessionLeaver;
@@ -57,7 +58,7 @@ final class SessionController extends AbstractController
     }
     
     #[Route('/salon', name: 'app_session_salon', methods: ['GET'])]
-    public function salon(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository): Response
+    public function salon(Request $request, SessionRepository $sessionRepository, PlayerRepository $playerRepository, ThemeRepository $themeRepository): Response
     {
         $sessionCode = trim($request->getSession()->get('session_code'));
         $player_id = trim($request->getSession()->get('player_id'));
@@ -74,7 +75,7 @@ final class SessionController extends AbstractController
             $player = $playerRepository->findOneBy(["id"=>$player_id]);
 
             $session = $player->getSession();
-            if ( $session->isStart() ){
+            if ( $session->isStart() && !($playerRepository->completedThemeForPlayer($player_id) == $themeRepository->count()) ){
                 return $this->redirectToRoute('app_theme_select', [], Response::HTTP_SEE_OTHER);
             } else {
                 return $this->render('session/salon.html.twig', [
