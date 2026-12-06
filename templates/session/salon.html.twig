@@ -63,10 +63,13 @@
             {{ include('session/_leave_form.html.twig') }}
         {% endif %}
 
-        {% if role != 'player' %}
-            <a href="{{ path('app_session_start') }}" class="btn btn-success ms-auto">
-                {{ "start session"|trans }}
-            </a>
+        {% if role != 'player' and session.start == false %}
+            <form action="{{ path('app_session_start') }}" method="post" class="ms-auto">
+                <input type="hidden" name="_token" value="{{ csrf_token('start_session') }}">
+                <button type="submit" data-turbo-prefetch="false" id="start_session" class="btn btn-success">
+                    {{ "start session"|trans }}
+                </button>
+            </form>
         {% endif %}
     </div>
 
@@ -77,7 +80,7 @@
     {% set topics = topics|merge(['session_player_' ~ app.session.get('player_id')]) %}
 {% endif %}
 <script>
-    const eventSource = new EventSource("{{ mercure(topics)|escape('js') }}");
+    const dfsEventSource = new EventSource("{{ mercure(topics)|escape('js') }}");
     const list = document.querySelector('#list-user');
     const noData = document.querySelector('#no-data');
 
@@ -87,11 +90,16 @@
     }
 
     function redirectHome() {
-        eventSource.close();
+        dfsEventSource.close();
         window.location.href = "{{ path('app_index')|escape('js') }}";
     }
+    
+    function startGame() {
+        dfsEventSource.close();
+        window.location.href = "{{ path('app_theme_select')|escape('js') }}";
+    }
 
-    eventSource.onmessage = event => {
+    dfsEventSource.onmessage = event => {
         if (event.data === 'refresh') {
             window.location.reload();
             return;
@@ -122,6 +130,12 @@
             // console.log('user leave', action.id);
         } else if (action.type === 'expulsed') {
             redirectHome();
+        } else if (action.type === 'start') {
+            if ("{{role}}" == 'player'){
+                startGame();
+            } else {
+                document.getElementById(`start_session`)?.remove();
+            }
         } else {
             console.log(action);
         }

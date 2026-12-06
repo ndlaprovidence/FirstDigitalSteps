@@ -31,6 +31,8 @@ class Theme
     #[ORM\OneToMany(targetEntity: SlideShow::class, mappedBy: 'Theme')]
     private Collection $slideShows;
 
+    #[ORM\Column(length: 255)]
+    private ?string $description = null;
 
 
     public function __construct()
@@ -93,6 +95,18 @@ class Theme
     public function getSlideShows(): Collection
     {
         return $this->slideShows;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
     }
 
 

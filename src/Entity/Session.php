@@ -27,6 +27,9 @@ class Session
     #[ORM\Column]
     private ?bool $joinable = null;
 
+    #[ORM\Column]
+    private ?bool $start = null;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
@@ -87,6 +90,18 @@ class Session
     public function setJoinable(bool $joinable): static
     {
         $this->joinable = $joinable;
+
+        return $this;
+    }
+
+    public function isStart(): ?bool
+    {
+        return $this->start;
+    }
+
+    public function setStart(bool $start): static
+    {
+        $this->start = $start;
 
         return $this;
     }

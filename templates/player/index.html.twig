@@ -1,19 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Player index{% endblock %}
+{% block title %}{{"Player index"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Player index</h1>
+    <h1>{{"Player index"|trans}}</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Pseudo</th>
-                <th>Date_inscription</th>
-                <th>Temps</th>
-                <th>Score</th>
-                <th>actions</th>
+                <th>{{"Id"|trans}}</th>
+                <th>{{"Pseudo"|trans}}</th>
+                <th>{{"Date_inscription"|trans}}</th>
+                <th>{{"Temps"|trans}}</th>
+                <th>{{"Score"|trans}}</th>
+                <th>{{"actions"|trans}}</th>
             </tr>
         </thead>
         <tbody>
@@ -25,17 +25,17 @@
                 <td>{{ player.temps ? player.temps|date('H:i:s') : '' }}</td>
                 <td>{{ player.Score }}</td>
                 <td>
-                    <a href="{{ path('app_player_show', {'id': player.id}) }}">show</a>
-                    <a href="{{ path('app_player_edit', {'id': player.id}) }}">edit</a>
+                    <a href="{{ path('app_player_show', {'id': player.id}) }}">{{"show"|trans}}</a>
+                    <a href="{{ path('app_player_edit', {'id': player.id}) }}">{{"edit"|trans}}</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">no records found</td>
+                <td colspan="6">{{"no records found"|trans}}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_player_new') }}">Create new</a>
+    <a href="{{ path('app_player_new') }}">{{"Create new"|trans}}</a>
 {% endblock %}

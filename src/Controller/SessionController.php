@@ -32,6 +32,7 @@ final class SessionController extends AbstractController
     {
         $session = new Session();
         $session->setJoinable(true);
+        $session->setStart(false);
         $form = $this->createForm(SessionType::class, $session);
         $form->handleRequest($request);
         
@@ -73,7 +74,9 @@ final class SessionController extends AbstractController
             $player = $playerRepository->findOneBy(["id"=>$player_id]);
 
             $session = $player->getSession();
-            if ( $session->isJoinable() ){
+            if ( $session->isStart() ){
+                return $this->redirectToRoute('app_theme_select', [], Response::HTTP_SEE_OTHER);
+            } else {
                 return $this->render('session/salon.html.twig', [
                     'session' => $session,
                     'role' => "player"
@@ -83,12 +86,31 @@ final class SessionController extends AbstractController
         return $this->redirectToRoute('app_session_leave', [], Response::HTTP_SEE_OTHER);
     }
     
-    #[Route('/salon/start', name: 'app_session_start', methods: ['GET'])]
-    public function start(Request $request): Response
+    #[Route('/salon/start', name: 'app_session_start', methods: ['POST'])]
+    public function start(Request $request, SessionRepository $sessionRepository, EntityManagerInterface $entityManager, HubInterface $hub): Response
     {
+        if (!$this->isCsrfTokenValid('start_session', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
         $sessionCode = trim($request->getSession()->get('session_code'));
         
-        if ( $sessionCode != "" ){
+        if ( $sessionRepository->SessionExistByCode($sessionCode) ){
+
+            $session = $sessionRepository->getSession($sessionCode);
+
+            $session->setJoinable(false);
+            $session->setStart(true);
+
+            $entityManager->flush();
+
+            $update = new Update(
+                'session_'.$sessionCode,
+                json_encode(["action"=>[
+                    "type"=>"start",
+                    ]]),
+            );
+            $hub->publish($update);
+            
             return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
         } else {
             return $this->redirectToRoute('app_index', [], Response::HTTP_SEE_OTHER);

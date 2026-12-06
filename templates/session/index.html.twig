@@ -10,6 +10,8 @@
             <tr>
                 <th>{{"Id"|trans}}</th>
                 <th>{{"Code"|trans}}</th>
+                <th>{{"Joinable"|trans}}</th>
+                <th>{{"Players"|trans}}</th>
                 <th>{{"actions"|trans}}</th>
             </tr>
         </thead>
@@ -18,6 +20,17 @@
             <tr>
                 <td>{{ session.id }}</td>
                 <td>{{ session.Code }}</td>
+                {% if session.joinable == 1 %}
+                    <td>{{ "Joinable"|trans }}</td>
+                {% else %}
+                    <td></td>
+                {% endif %}
+                {% set count = 0 %}
+                {% for p in session.players %}
+                    {% set count = count + 1 %}
+                {% endfor %}
+                <td>{{ count }}</td>
+                
                 <td>
                     <a href="{{ path('app_session_show', {'Code': session.Code}) }}">{{"show"|trans}}</a>
                     <a href="{{ path('app_session_edit', {'Code': session.Code}) }}">{{"edit"|trans}}</a>
@@ -25,11 +38,9 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">{{"no records found"|trans}}</td>
+                <td colspan="5">{{"no records found"|trans}}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_session_new') }}">{{"Create new"|trans}}</a>
 {% endblock %}

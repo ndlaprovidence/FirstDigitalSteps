@@ -1,20 +1,29 @@
-{% extends 'base-fullscreen.html.twig' %}
+{% extends 'base.html.twig' %}
 
-{% block title %}{{ theme.title }}{% endblock %}
+{% block title %}Projet Premiers Pas Numériques{% endblock %}
 
 {% block body %}
-<a class="btn btn-secondary" href="{{ path('app_index') }}">Accueil</a>
-<a class="btn btn-primary float-end" href="{{ path('app_start') }}">Jouer</a>
-    <h1><center>{{ theme.title }}</h1>
+<div class="container py-4 d-flex flex-column gap-4">
 
-            {% if slide is defined and slide %}
-                {% for image in slide.image %}
-                    <center><img src="{{ asset('uploads/slides/' ~ image.path) }}" alt="{{ slide.title }}" width="55%"></center>
-                {% endfor %}
-            {% endif %}
-            <br>
-            {% if slideIndex is defined %}
-                <center><a class="btn btn-primary" href="{{ path('app_theme_next', {id: theme.id, index: previousIndex}) }}">Précédent</a></center>
-                <center><a class="btn btn-primary" href="{{ path('app_theme_next', {id: theme.id, index: nextIndex}) }}">Suivant</a></center>
-            {% endif %}
+    <h1 class="text-center m-0">{{ "Thème"|trans }}</h1>
+
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+        {% for theme in themes %}
+            <div class="card col-12 col-md-5 col-lg-3 text-center">
+                <div class="card-body d-flex flex-column justify-content-between gap-3">
+                    <a href="{{ path('app_diapo_next', {id: theme.id}) }}"
+                       class="btn btn-primary btn-lg d-flex justify-content-center align-items-center py-4 fs-2">
+                        {{ theme.title }}
+                    </a>
+                    <p class="text-body-secondary m-0">{{ theme.description }}</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center m-0">
+                {{ "no theme found"|trans }}
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
 {% endblock %}
