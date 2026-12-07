@@ -14,7 +14,7 @@ class PlayerType extends AbstractType
         $builder
             ->add('Pseudo')
         ;
-        if ($option['show_data']) {
+        if ($options['show_data']) {
             $builder
                 ->add('Score')
                 ->add('Score');

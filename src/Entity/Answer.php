@@ -24,7 +24,7 @@ class Answer
     #[ORM\ManyToOne(inversedBy: 'answers')]
     private ?Question $question = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'], nullable: false)]
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?SelectedAnswer $selectedAnswer = null;
 
     public function getId(): ?int

@@ -2,9 +2,10 @@
 
 namespace App\Service;
 
+use App\Entity\SelectedAnswer;
+use App\Entity\Statistic;
 use App\Entity\Answer;
 use App\Repository\PlayerRepository;
-use App\Repository\SessionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Mercure\HubInterface;
@@ -13,51 +14,60 @@ use Symfony\Component\Mercure\Update;
 class Statistics
 {
     public function __construct(
-        private SessionRepository $sessionRepository,
         private PlayerRepository $playerRepository,
         private EntityManagerInterface $entityManager,
         private HubInterface $hub,
     ) {}
 
-    public function leave(SessionInterface $httpSession, Answer $answer): void
+    public function updateStat(SessionInterface $httpSession, Answer $answer): void
     {
         if ( !$answer ) {
             return ;
         }
-        $question = $answer->getQuestion();
         $temps = (int) $httpSession->get('start_question_at');
-        
-        $tempsPlayer = $temps ? time() - $temps : 0;
+        $httpSession->remove('start_question_at');
+        $tempsPlayer = $temps ? time() - $temps : null;
 
-        //Stat question
+        $question = $answer->getQuestion();
         $statistic = $question->getStatistic();
         
-        // moyenne t
-        $t_moyen = null;
-        $statistic->setTMoyen();
-        // minimum t
-        $t_min = $statistic->getTMin() > $tempsPlayer ? $tempsPlayer : $statistic->getTMin();
-        $statistic->setTMin($t_min);
-        // maximum t
-        $t_max = $statistic->getTMax() < $tempsPlayer ? $tempsPlayer : $statistic->getTMax();
-        $statistic->setTMax($t_max);
+        if (!$statistic) {
+            $statistic = new Statistic();
+            $question->setStatistic($statistic);
+            $this->entityManager->persist($statistic);
+        }
 
-        $statistic->setQuestionAskedXTime($statistic->getQuestionAskedXTime() + 1);
+        $count = (int) $statistic->getQuestionAskedXTime();
 
-        //Stat réponse
+        if ($tempsPlayer !== null) {
+            $statistic->setTMoyen(($statistic->getTMoyen() * $count + $tempsPlayer) / ($count + 1));
+            $statistic->setTMin($count === 0 ? $tempsPlayer : min($statistic->getTMin(), $tempsPlayer));
+            $statistic->setTMax(max($statistic->getTMax(), $tempsPlayer));
+        }
+        $statistic->setQuestionAskedXTime($count + 1);
+        
         $selectedAnswer = $answer->getSelectedAnswer();
-        $selectedAnswer->setSelectedAnswerXTime($selectedAnswer->getSelectedAnswerXTime() + 1);
+        if (!$selectedAnswer) {
+            $selectedAnswer = new SelectedAnswer();
+            $answer->setSelectedAnswer($selectedAnswer);
+            $this->entityManager->persist($statistic);
+        }
+        if ($selectedAnswer) {
+            $selectedAnswer->setSelectedAnswerXTime($selectedAnswer->getSelectedAnswerXTime() + 1);
+        }
 
         // tell to session owner
         $playerId = trim($httpSession->get('player_id'));
 
         $player = $playerId != "" ? $this->playerRepository->findOneBy(['id'=>$playerId]) : null;
 
-        $player->addTemps($tempsPlayer);
+        if ($player && $tempsPlayer !== null) {
+            $player->addTemps($tempsPlayer);
+        }
+        
+        $this->entityManager->flush();
         
         $sessionTarget = $player?->getSession();
-        
-        
         if ( $sessionTarget ) {
             $update = new Update(
                 'session_'.$sessionTarget->getCode(),
@@ -70,7 +80,5 @@ class Statistics
             );
             $this->hub->publish($update);
         }
-        
-        $this->entityManager->flush();
     }
 }

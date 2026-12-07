@@ -9,6 +9,7 @@ use App\Form\QuestionType;
 use App\Repository\QuestionRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\AnswerRepository;
+use App\Service\Statistics;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class QuestionController extends AbstractController
 {    
     #[Route('/next/{id}/{index}', name: 'app_question_next', requirements: ['id' => '\d+','index' => '\d+'], methods: ['GET','POST'])]
-    public function next(Request $request, Theme $theme, int $index = 1, PlayerRepository $playerRepository, AnswerRepository $answerRepository, EntityManagerInterface $entityManager): Response
+    public function next(Request $request, Theme $theme, int $index = 1, PlayerRepository $playerRepository, AnswerRepository $answerRepository, Statistics $statistics, EntityManagerInterface $entityManager): Response
     {
         $playerId = trim($request->getSession()->get('player_id'));
 
@@ -78,7 +79,7 @@ final class QuestionController extends AbstractController
                 $player->addScore(1);
             }
 
-            dump($time);
+            $statistics->updateStat($request->getSession(), $answer);
 
             $explication = $questions[ $questionIndex - 1 ]->getExplication();
 
@@ -98,7 +99,6 @@ final class QuestionController extends AbstractController
         }
         $request->getSession()->set('start_question_at', time());
 
-        dump($request->getSession()->get('start_question_at'));
         return $this->render('question/start.html.twig', [
             'theme' => $theme,
             'question' => $questions[ $questionIndex -1 ],
