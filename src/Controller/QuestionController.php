@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Statistic;
 use App\Entity\Question;
 use App\Entity\Theme;
 use App\Form\QuestionType;
@@ -70,17 +71,21 @@ final class QuestionController extends AbstractController
         $questionIndex = $index;
 
         if ($request->isMethod('POST')) {
-            if ($index === $questionCount) {
-                $player->addCompletedTheme($theme->getId());
-                $entityManager->flush();
-            }
 
             $selectAnswer = $request->request->get('selected_answer');
             $answer = $answerRepository->findOneBy(['id' => $selectAnswer]);
             if ($answer->isRight()){
                 $player->addScore(1);
             }
+
+            dump($time);
+
             $explication = $questions[ $questionIndex - 1 ]->getExplication();
+
+            if ($index === $questionCount) {
+                $player->addCompletedTheme($theme->getId());
+            }
+            $entityManager->flush();
 
             return $this->render('question/start.html.twig', [
                 'theme' => $theme,
@@ -91,7 +96,9 @@ final class QuestionController extends AbstractController
                 'explication' => $explication,
             ]);
         }
+        $request->getSession()->set('start_question_at', time());
 
+        dump($request->getSession()->get('start_question_at'));
         return $this->render('question/start.html.twig', [
             'theme' => $theme,
             'question' => $questions[ $questionIndex -1 ],
@@ -114,6 +121,7 @@ final class QuestionController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $question = new Question();
+        $question->setStatistic(new Statistic());
         $form = $this->createForm(QuestionType::class, $question);
         $form->handleRequest($request);
 

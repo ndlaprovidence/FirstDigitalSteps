@@ -27,7 +27,7 @@ class Question
     #[ORM\JoinColumn(nullable: false)]
     private ?Theme $theme = null;
 
-    #[ORM\OneToOne(mappedBy: 'question', cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(mappedBy: 'question', cascade: ['persist', 'remove'], nullable: false)]
     private ?Statistic $statistic = null;
 
     /**
