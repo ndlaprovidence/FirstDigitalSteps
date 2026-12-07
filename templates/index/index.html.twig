@@ -3,29 +3,55 @@
 {% block title %}Projet Premiers Pas Numériques{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-    .theme-link {
-        display: flex;
-        min-height: 180px;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        text-decoration: none;
-    }
-</style>
+<div class="container py-4 d-flex flex-column gap-4">
 
-<div class="example-wrapper">
-    <h1>Des questions pour prouver votre bonne attitude envers le matériel informatique</h1>
+    {# En-tête #}
+    <header class="d-flex flex-column align-items-center text-center gap-3">
+        <h1 class="m-0">Premiers Pas Numériques est une application pédagogique destinée à initier les utilisateurs aux bonnes pratiques de l’informatique.</h1>
+        <p class="lead m-0">
+            Les questions sont regroupées en plusieurs parties, chacune accompagnée d'un diaporama pour revoir les notions importantes.
+        </p>
+    </header>
 
-    <center>Les questions sont regroupées en plusieurs parties qui chacune à des diaporama pour revoir les notions importantes</center>
-</div>
-<div class="d-grid gap-2 col-6 mx-auto">
-    <center>Premiers Pas Numériques est une application pédagogique destinée à initier les utilisateurs aux bonnes pratiques de l’informatique.<br><br>
+    {# Présentation #}
+    <div class="card">
+        <div class="card-body text-center">
+            <h2 class="h5 m-0">
+                Le site propose des questions réparties en différentes thématiques, avec des diaporamas pour revoir les notions essentielles. À chaque étape, l’utilisateur peut tester sa compréhension du matériel informatique et les attitudes à adopter pour l’utiliser correctement.<br><br>
 
-Le site propose des questions réparties en différentes thématiques, avec des diaporamas pour revoir les notions essentielles. À chaque étape, l’utilisateur peut tester sa compréhension du matériel informatique et les attitudes à adopter pour l’utiliser correctement.<br><br>
+                L’application comprend également une partie administrateur permettant de gérer les questions, les réponses et les contenus pédagogiques. Le projet vise à rendre l’apprentissage simple, progressif et accessible à tous.</center>
+            </h2>
+        </div>
+    </div>
 
-L’application comprend également une partie administrateur permettant de gérer les questions, les réponses et les contenus pédagogiques. Le projet vise à rendre l’apprentissage simple, progressif et accessible à tous.</center>
+
+    {# Actions #}
+    <div class="d-flex flex-column flex-md-row justify-content-center gap-4">
+
+        {# Rejoindre une session #}
+        <div class="card flex-fill">
+            <div class="card-body d-flex flex-column justify-content-between gap-3">
+                <label for="sessionCode" class="form-label h5 m-0">{{ "Join session"|trans }}</label>
+
+                <form method="get" action="{{ path('app_player_new') }}" class="d-flex gap-2">
+                    <input type="text" id="sessionCode" name="sessionCode" class="form-control" required>
+                    <button type="submit" class="btn btn-primary">{{ "Join"|trans }}</button>
+                </form>
+            </div>
+        </div>
+
+        {# Retourner à la session en cours #}
+        {% if app.session.get('player_id') is not empty %}
+            <div class="card flex-fill">
+                <div class="card-body d-flex flex-column justify-content-between align-items-start gap-3">
+                    <h2 class="h5 m-0">{{ "return to the current session ?"|trans }}</h2>
+                    <a href="{{ path('app_session_salon') }}" class="btn btn-outline-primary">
+                        {{ "return to session"|trans }}
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
 </div>
 {% endblock %}

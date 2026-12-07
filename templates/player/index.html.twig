@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{"Player index"|trans}}{% endblock %}
+
+{% block body %}
+    <h1>{{"Player index"|trans}}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{"Id"|trans}}</th>
+                <th>{{"Pseudo"|trans}}</th>
+                <th>{{"Date_inscription"|trans}}</th>
+                <th>{{"Temps"|trans}}</th>
+                <th>{{"Score"|trans}}</th>
+                <th>{{"actions"|trans}}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for player in players %}
+            <tr>
+                <td>{{ player.id }}</td>
+                <td>{{ player.Pseudo }}</td>
+                <td>{{ player.dateInscription ? player.dateInscription|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ player.temps ? player.temps|date('H:i:s') : '' }}</td>
+                <td>{{ player.Score }}</td>
+                <td>
+                    <a href="{{ path('app_player_show', {'id': player.id}) }}">{{"show"|trans}}</a>
+                    <a href="{{ path('app_player_edit', {'id': player.id}) }}">{{"edit"|trans}}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">{{"no records found"|trans}}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_player_new') }}">{{"Create new"|trans}}</a>
+{% endblock %}

@@ -43,7 +43,7 @@
                         <li><a class="dropdown-item" href="{{ path('app_question_index') }}">{{'Question'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_answer_index') }}">{{'Answer'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_session_index') }}">{{'Session'|trans}}</a></li>
-                        {# <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li> #}
+                        <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li>
                         {% if is_granted('ROLE_SUPER_ADMIN') %}
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('app_user_index') }}">{{'Users'|trans}}</a></li>
@@ -52,7 +52,7 @@
                     </li>
                     {% endif %}
                     <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href={{ path(name="app_diapo") }}>{{"Diaporama"|trans}}</a>
+                    <a class="nav-link" aria-current="page" href={{ path(name="app_theme_select") }}>{{"Diaporama"|trans}}</a>
                     </li>
                     {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
                     {% if codeSession === "" %}
@@ -61,12 +61,12 @@
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ path('app_session_show', {"Code" : codeSession}) }}">{{'Show session'|trans}}</a>
+                            <a class="nav-link" href="{{ path('app_session_salon') }}">{{'Show session'|trans}}</a>
                         </li>
                     {% endif %}
                 </ul>
                 {% if app.user %}
-                    <a href="{{ logout_path() }}" class="link-light">
+                    <a href="{{ logout_path() }}" class="link-light" data-turbo="false">
                     <button type="button" class="btn btn-primary">
                         {{ "Logout"|trans }}
                     </button>

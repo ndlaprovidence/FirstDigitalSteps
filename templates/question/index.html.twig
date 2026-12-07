@@ -1,17 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Question index{% endblock %}
+{% block title %}{{"Question index"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Question index</h1>
+    <h1>{{"Question index"|trans}}</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Text</th>
-                <th>Explication</th>
-                <th>actions</th>
+                <th>{{"Id"|trans}}</th>
+                <th>{{"Text"|trans}}</th>
+                <th>{{"Explication"|trans}}</th>
+                <th>{{"actions"|trans}}</th>
             </tr>
         </thead>
         <tbody>
@@ -21,17 +21,17 @@
                 <td>{{ question.Text }}</td>
                 <td>{{ question.explication }}</td>
                 <td>
-                    <a href="{{ path('app_question_show', {'id': question.id}) }}">show</a>
-                    <a href="{{ path('app_question_edit', {'id': question.id}) }}">edit</a>
+                    <a href="{{ path('app_question_show', {'id': question.id}) }}">{{"show"|trans}}</a>
+                    <a href="{{ path('app_question_edit', {'id': question.id}) }}">{{"edit"|trans}}</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="4">no records found</td>
+                <td colspan="4">{{"no records found"|trans}}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_question_new') }}">Create new</a>
+    <a href="{{ path('app_question_new') }}">{{"Create new"|trans}}</a>
 {% endblock %}

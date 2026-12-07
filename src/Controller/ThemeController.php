@@ -2,10 +2,10 @@
 
 namespace App\Controller;
 
-use App\Entity\Slide;
 use App\Entity\Theme;
 use App\Form\ThemeType;
 use App\Repository\ThemeRepository;
+use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,53 +15,38 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/theme')]
 final class ThemeController extends AbstractController
 {
-    #[Route('/start', name: 'app_theme_start', methods: ['GET'])]
-    public function start(ThemeRepository $themeRepository): Response
-    {
-        $theme = $themeRepository->findOneById(1);
-
-        if ($theme === null) {
-            throw $this->createNotFoundException('Aucun thème disponible.');
-        }
-
-        return $this->redirectToRoute('app_theme_next', [
-            'id' => $theme->getId(),
-            'index' => 0,
-        ]);
-    }
-
-    #[Route('/next/{id}/{index}', name: 'app_theme_next', defaults: ['index' => 0], requirements: ['index' => '\\d+'], methods: ['GET'])]
-    public function next(Theme $theme, int $index = 0): Response
-    {
-        $slideShow = $theme->getSlideShows()->first();
-        $slides = $slideShow === false ? [] : $slideShow->getSlides()->toArray();
-        usort($slides, static fn (Slide $left, Slide $right): int => $left->getPosition() <=> $right->getPosition());
-        $slideCount = count($slides);
-
-        if ($slideCount === 0) {
-            return $this->render('theme/start.html.twig', [
-                'theme' => $theme,
-                'slide' => null,
-            ]);
-        }
-
-        $slideIndex = $index % $slideCount;
-
-        return $this->render('theme/start.html.twig', [
-            'theme' => $theme,
-            'slide' => $slides[$slideIndex],
-            'slideIndex' => $slideIndex,
-            'previousIndex' => ($slideIndex - 1 + $slideCount) % $slideCount,
-            'nextIndex' => ($slideIndex + 1) % $slideCount,
-        ]);
-    }
-
     #[Route(name: 'app_theme_index', methods: ['GET'])]
     public function index(ThemeRepository $themeRepository): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
         return $this->render('theme/index.html.twig', [
             'themes' => $themeRepository->findAll(),
+        ]);
+    }
+
+    #[Route('/select', name: 'app_theme_select')]
+    public function select(Request $request, ThemeRepository $themeRepository, PlayerRepository $playerRepository): Response
+    {
+        $playerId = trim($request->getSession()->get('player_id'));
+        $sessionStart = $playerRepository->PlayerExistById($playerId) != "" ? $playerRepository->getPlayerSession($playerId)->isStart() : false ;
+
+        if ($playerRepository->completedThemeForPlayer($playerId) == $themeRepository->count()){
+            return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if ($sessionStart){
+            $completed = $playerRepository->getPlayerById($playerId)->getCompletedThemes();
+            return $this->render('theme/select.html.twig', [
+                'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
+                'completedThemes' => $completed,
+                'currentThemeId' => $themeRepository->findCurrentThemeId($completed),
+                'ordered' => true,
+            ]);
+        }
+
+        return $this->render('theme/select.html.twig', [
+            'themes' => $themeRepository->findBy([], ['id' => 'ASC']),
+            'ordered' => false,
         ]);
     }
 

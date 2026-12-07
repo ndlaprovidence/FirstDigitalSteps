@@ -16,6 +16,32 @@ class SessionRepository extends ServiceEntityRepository
         parent::__construct($registry, Session::class);
     }
 
+    public function SessionExistByCode(string $Code){
+        return $this->count(['Code' => $Code]) != 0;
+    }
+
+    public function getSession(string $Code){
+       return $this->findOneBy(['Code' => $Code]);
+    }
+    
+    public function SessionIsJoinable(string $Code){
+        if (!$this->SessionExistByCode($Code)){
+            return false;
+        }
+       return $this->findOneBy(['Code' => $Code])->isJoinable();
+    }
+    
+    public function SessionHavePlayer(string $Code){
+        if (!$this->SessionExistByCode($Code)){
+            return false;
+        }
+        return $this->findOneBy(['Code' => $Code])->getPlayers()->count() != 0;
+    }
+    
+    public function SessionValide(string $Code){
+        return $this->SessionHavePlayer($Code) && !$this->getSession($Code)->isStart();
+    }
+
 //    /**
 //     * @return Session[] Returns an array of Session objects
 //     */

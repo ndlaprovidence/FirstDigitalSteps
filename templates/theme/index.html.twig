@@ -1,21 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Theme index{% endblock %}
+{% block title %}{{"Theme index"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Choisissez un thème</h1>
-
-    {% set playerPseudo = app.session.get('player_pseudo') %}
-    {% if playerPseudo %}
-        <p>Connecté en tant que <strong>{{ playerPseudo }}</strong></p>
-    {% endif %}
+    <h1>{{"Choisissez un thème"|trans}}</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>actions</th>
+                <th>{{"Id"|trans}}</th>
+                <th>{{"Title"|trans}}</th>
+                <th>{{"actions"|trans}}</th>
+                <th>{{"Description"|trans}}</th>
             </tr>
         </thead>
         <tbody>
@@ -23,18 +19,19 @@
             <tr>
                 <td>{{ theme.id }}</td>
                 <td>{{ theme.title }}</td>
+                <td>{{ theme.description }}</td>
                 <td>
-                    <a href="{{ path('app_theme_show', {'id': theme.id}) }}">show</a>
-                    <a href="{{ path('app_theme_edit', {'id': theme.id}) }}">edit</a>
+                    <a href="{{ path('app_theme_show', {'id': theme.id}) }}">{{"show"|trans}}</a>
+                    <a href="{{ path('app_theme_edit', {'id': theme.id}) }}">{{"edit"|trans}}</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">no records found</td>
+                <td colspan="4">{{"no records found"|trans}}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_theme_new') }}">Create new</a>
+    <a href="{{ path('app_theme_new') }}">{{"Create new"|trans}}</a>
 {% endblock %}

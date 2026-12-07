@@ -1,0 +1,60 @@
+{% extends 'base-fullscreen.html.twig' %}
+
+{% block title %}{{ theme.title }}{% endblock %}
+
+{% block body %}
+<div class="container-fluid min-vh-100 d-flex flex-column gap-3 p-3">
+
+    {# En-tête #}
+    <header class="d-flex flex-column align-items-center gap-2">
+        <a class="btn btn-secondary align-self-start" href="{{ path('app_theme_select') }}">{{ "Home"|trans }}</a>
+        <h1 class="text-center m-0">{{ theme.title }}</h1>
+    </header>
+
+    {% if slide is defined and slide %}
+        <main class="row g-3 align-items-center justify-content-center align-content-center flex-grow-1">
+
+            {# Images : au centre #}
+            <div class="col-12 col-md-8 order-md-2 d-flex flex-column align-items-center gap-3">
+                {% for image in slide.image %}
+                    <img src="{{ asset('uploads/slides/' ~ image.path) }}"
+                        alt="{{ slide.title }}"
+                        class="img-fluid rounded shadow">
+                {% endfor %}
+            </div>
+
+            {# Emplacement gauche #}
+            <div class="col-6 col-md-2 order-md-1 d-flex justify-content-center">
+                {% if previousIndex %}
+                    <a class="btn btn-primary btn-lg"
+                    href="{{ path('app_diapo_next', {id: theme.id, index: previousIndex}) }}">
+                        {{ "previous"|trans }}
+                    </a>
+                {% endif %}
+            </div>
+
+            {# Emplacement droit #}
+            <div class="col-6 col-md-2 order-md-3 d-flex justify-content-center">
+                {% if nextIndex %}
+                    <a class="btn btn-primary btn-lg"
+                    href="{{ path('app_diapo_next', {id: theme.id, index: nextIndex}) }}">
+                        {{ "Next"|trans }}
+                    </a>
+                {% elseif canStartQuiz %}
+                    <a class="btn btn-primary btn-lg"
+                    href="{{ path('app_question_next', {id: theme.id, index: 1}) }}">
+                        {{ "Start Question"|trans }}
+                    </a>
+                {% endif %}
+            </div>
+
+        </main>
+    {% elseif canStartQuiz %}
+        <a class="btn btn-primary btn-lg"
+        href="{{ path('app_question_next', {id: theme.id, index: 1}) }}">
+            {{ "Start Question"|trans }}
+        </a>
+    {% endif %}
+
+</div>
+{% endblock %}

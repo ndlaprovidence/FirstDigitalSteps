@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{"New Player"|trans}}{% endblock %}
+
+{% block body %}
+    <h1>{{"Create new Player"|trans}}</h1>
+
+    {{ include('player/_form.html.twig') }}
+
+    <a href="{{ path('app_index') }}">{{"Back to présentation page"|trans}}</a>
+{% endblock %}

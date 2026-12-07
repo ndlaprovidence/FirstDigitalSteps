@@ -12,6 +12,7 @@ Avant l'installation, vérifiez que les logiciels suivants sont disponibles :
 - L'extension PHP `pdo_mysql`
 - Symfony CLI (recommandée) ou le serveur web de votre choix
 - Git
+- Le hub Mercure, pour les mises à jour en temps réel (installation à l'étape 6, Docker n'est pas nécessaire)
 
 Vérifiez les versions installées :
 
@@ -39,7 +40,7 @@ composer install
 
 Cette commande installe les bibliothèques Symfony et exécute les scripts nécessaires au projet.
 
-## 3. Configurer la base de données
+## 3. Configurer l'environnement et la base de données
 
 Connectez-vous à MariaDB/MySQL avec un compte administrateur :
 
@@ -66,9 +67,25 @@ APP_SECRET=<clé-aléatoire-à-générer>
 DATABASE_URL="mysql://fds_user:VotreMotDePasse@127.0.0.1:3306/FDS?serverVersion=11.8-MariaDB&charset=utf8mb4"
 
 MAILER_DSN=null://null
+
+MERCURE_URL=http://127.0.0.1:3000/.well-known/mercure
+MERCURE_PUBLIC_URL=http://127.0.0.1:3000/.well-known/mercure
+MERCURE_JWT_SECRET="!ChangeThisMercureHubJWTSecretKey!"
+MERCURE_JWT_ISSUER=https://localhost
 ```
 
 La valeur de `serverVersion` doit correspondre à votre serveur de base de données. Utilisez par exemple `10.11-MariaDB` ou `11.8-MariaDB`.
+
+Les variables Mercure :
+
+| Variable | Rôle |
+|---|---|
+| `MERCURE_URL` | Adresse du hub utilisée par PHP pour publier |
+| `MERCURE_PUBLIC_URL` | Adresse du hub utilisée par le navigateur pour écouter |
+| `MERCURE_JWT_SECRET` | Clé de signature des jetons, identique à celle du hub |
+| `MERCURE_JWT_ISSUER` | Émetteur des jetons, identique à `MERCURE_TRUSTED_ISSUERS` côté hub |
+
+La clé Mercure ci-dessus est réservée au développement local.
 
 Pour générer une clé secrète sur Linux :
 
@@ -83,7 +100,7 @@ openssl rand -hex 32
 Vérifiez d'abord la connexion à la base :
 
 ```bash
-php bin/console doctrine:database:create
+php bin/console doctrine:database:create --if-not-exists
 php bin/console doctrine:migrations:migrate
 ```
 
@@ -123,7 +140,23 @@ mkdir -p public/uploads/slides
 chmod -R 775 public/uploads
 ```
 
-## 6. Vérifier l'installation
+## 6. Installer le hub Mercure (une seule fois)
+
+Le salon se met à jour en direct grâce à un hub Mercure, à lancer en plus du serveur Symfony.
+
+1. Ouvrez la page des versions : <https://github.com/dunglas/mercure/releases>
+2. Dans **Assets**, téléchargez l'archive correspondant à votre système (évitez les fichiers `legacy`) :
+
+| Système | Fichier |
+|---|---|
+| Windows 64 bits | `mercure_Windows_x86_64.zip` |
+| Linux 64 bits | `mercure_Linux_x86_64.tar.gz` |
+| Mac Apple Silicon | `mercure_Darwin_arm64.tar.gz` |
+| Mac Intel | `mercure_Darwin_x86_64.tar.gz` |
+
+3. Extrayez-la dans un dossier **en dehors du projet** (exemple : `C:\mercure` ou `~/mercure`).
+
+## 7. Vérifier l'installation
 
 Avant de lancer le site, vérifiez la configuration Symfony :
 
@@ -133,16 +166,66 @@ php bin/console lint:container
 php bin/console doctrine:schema:validate
 ```
 
-Lancez ensuite l'application :
+## 8. Lancer l'application
+
+L'application a besoin de deux programmes : le hub Mercure et le serveur Symfony.
+
+### Terminal 1 : le hub Mercure
+
+Ouvrez un terminal dans le dossier du hub.
+
+**Windows (invite de commandes, cmd)**
+
+```bat
+set "SERVER_NAME=:3000"
+set "MERCURE_PUBLISHER_JWT_KEY=!ChangeThisMercureHubJWTSecretKey!"
+set "MERCURE_SUBSCRIBER_JWT_KEY=!ChangeThisMercureHubJWTSecretKey!"
+set "MERCURE_TRUSTED_ISSUERS=https://localhost"
+set "MERCURE_EXTRA_DIRECTIVES=playground"
+mercure.exe run --config Caddyfile
+```
+
+**Windows (PowerShell)**
+
+```powershell
+$env:SERVER_NAME=':3000'
+$env:MERCURE_PUBLISHER_JWT_KEY='!ChangeThisMercureHubJWTSecretKey!'
+$env:MERCURE_SUBSCRIBER_JWT_KEY='!ChangeThisMercureHubJWTSecretKey!'
+$env:MERCURE_TRUSTED_ISSUERS='https://localhost'
+$env:MERCURE_EXTRA_DIRECTIVES='playground'
+.\mercure.exe run --config Caddyfile
+```
+
+**Linux / macOS**
 
 ```bash
-symfony serve -d
+SERVER_NAME=':3000' \
+MERCURE_PUBLISHER_JWT_KEY='!ChangeThisMercureHubJWTSecretKey!' \
+MERCURE_SUBSCRIBER_JWT_KEY='!ChangeThisMercureHubJWTSecretKey!' \
+MERCURE_TRUSTED_ISSUERS='https://localhost' \
+MERCURE_EXTRA_DIRECTIVES='playground' \
+./mercure run --config Caddyfile
+```
+
+Sur macOS, si le programme est bloqué au premier lancement : `xattr -d com.apple.quarantine ./mercure`
+
+Laissez ce terminal ouvert.
+
+### Terminal 2 : le serveur Symfony
+
+À la racine du projet :
+
+```bash
+symfony server:start --no-tls -d
 ```
 
 Ouvrez ensuite :
 
 - Application : <http://localhost:8000>
+- Page de test du hub : <http://127.0.0.1:3000/.well-known/mercure/debug/>
 - Mailpit, si Docker est utilisé pour les services Symfony : <http://localhost:8025>
+
+Pour vérifier le temps réel, ouvrez un salon dans deux navigateurs (ou une fenêtre privée) : l'arrivée ou l'expulsion d'un joueur doit apparaître sans recharger manuellement la page.
 
 Pour consulter les logs :
 
@@ -150,12 +233,26 @@ Pour consulter les logs :
 php bin/console server:log
 ```
 
-## 7. Rendre le site accessible sur le réseau local
+## 9. Rendre le site accessible sur le réseau local
 
-Pour permettre à d'autres appareils d'accéder au serveur depuis le réseau :
+Pour connaître l'adresse IP du serveur Linux :
 
 ```bash
-symfony server:start --allow-all-ip
+hostname -I
+```
+
+Les autres appareils doivent aussi pouvoir joindre le hub. Dans `.env.local`, remplacez `127.0.0.1` par cette adresse :
+
+```dotenv
+MERCURE_URL=http://<adresse-ip-du-serveur>:3000/.well-known/mercure
+MERCURE_PUBLIC_URL=http://<adresse-ip-du-serveur>:3000/.well-known/mercure
+```
+
+Lancez le hub (voir étape 8), puis le serveur Symfony :
+
+```bash
+symfony server:stop
+symfony server:start --no-tls --allow-all-ip -d
 ```
 
 Vous pouvez ensuite ouvrir, depuis un autre poste :
@@ -164,19 +261,14 @@ Vous pouvez ensuite ouvrir, depuis un autre poste :
 http://<adresse-ip-du-serveur>:8000
 ```
 
-Pour connaître l'adresse IP du serveur Linux :
-
-```bash
-hostname -I
-```
-
-Autorisiez également le port `8000/tcp` dans le pare-feu :
+Autorisez également les ports `8000/tcp` et `3000/tcp` dans le pare-feu :
 
 ```bash
 sudo ufw allow 8000/tcp
+sudo ufw allow 3000/tcp
 ```
 
-> Cette méthode utilise le serveur de développement Symfony. Pour une installation permanente ou publique, utilisez Apache ou Nginx avec PHP-FPM et configurez la racine du virtual host sur le dossier `public/`.
+> Cette méthode utilise le serveur de développement Symfony et le mode `playground` de Mercure, sur un réseau de confiance uniquement. Pour une installation permanente ou publique, utilisez Apache ou Nginx avec PHP-FPM, configurez la racine du virtual host sur le dossier `public/`, retirez le mode `playground` (le salon écoute sans jeton : adaptez alors la configuration du hub) et changez les clés.
 
 ## Mise à jour
 
@@ -198,6 +290,15 @@ php bin/console importmap:install
 ```bash
 php bin/console doctrine:query:sql "SELECT 1"
 ```
+
+### Le salon ne se met pas à jour
+
+| Problème | À vérifier |
+|---|---|
+| Connexion refusée | Le hub est lancé et le port 3000 est libre |
+| `a JWT key or the URL of a JWK Set must be provided` | Les variables n'ont pas été définies : utilisez les commandes correspondant à votre terminal (cmd ou PowerShell) |
+| Erreur 401 | La clé et l'émetteur sont identiques dans `.env.local` et dans la commande du hub |
+| La page ne se met pas à jour | La requête `mercure` reste ouverte dans l'onglet Réseau (F12) |
 
 ### Erreur de permissions sur les fichiers
 
