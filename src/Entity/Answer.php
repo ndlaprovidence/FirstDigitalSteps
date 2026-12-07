@@ -21,7 +21,7 @@ class Answer
     #[ORM\Column]
     private ?bool $isRight = null;
 
-    #[ORM\ManyToOne(inversedBy: 'answers')]
+    #[ORM\ManyToOne(inversedBy: 'answers', cascade: ['persist'])]
     private ?Question $question = null;
 
     public function getId(): ?int
