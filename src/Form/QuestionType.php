@@ -6,6 +6,7 @@ use App\Entity\Question;
 use App\Entity\Theme;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,13 +15,19 @@ class QuestionType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('text')
-            ->add('explication')
             ->add('theme', EntityType::class, [
                 'class' => Theme::class,
                 'choice_label' => 'title',
             ])
-        ;
+            ->add('text')
+            ->add('explication')
+            ->add('answers', CollectionType::class, [
+                'entry_type' => AnswerType::class,
+                'entry_options' => ['label' => false,'show_Question' => false],
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
