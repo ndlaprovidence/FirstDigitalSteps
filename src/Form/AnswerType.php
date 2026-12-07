@@ -6,7 +6,6 @@ use App\Entity\Question;
 use App\Entity\Answer;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -16,18 +15,23 @@ class AnswerType extends AbstractType
     {
         $builder
             ->add('text')
-            ->add('isRight')
-            ->add('question', HiddenType::class, [
-                'class' => Question::class,
-                'choice_label' => 'id',
-            ])
-        ;
+            ->add('isRight');
+        
+        if ( $options['show_Question'] ) {
+            $builder
+                ->add('question', EntityType::class, [
+                    'class' => Question::class,
+                    'choice_label' => 'id',
+                ])
+            ;
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Answer::class,
+            'show_Question' => true
         ]);
     }
 }
