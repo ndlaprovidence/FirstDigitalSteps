@@ -20,9 +20,24 @@ class ImageFixtures extends Fixture implements DependentFixtureInterface
     {
         $images = [
             [
-                'path' => '2017_Initiation_outil_informatique.pptx(5).jpg',
+                'path' => '2018_steve_dorian_Intiation_SI.pptx.jpg',
                 'question' => 'question_1',
                 'reference' => 'image_1',
+            ],
+            [
+                'path' => '2018_steve_dorian_Intiation_SI.pptx(2).jpg',
+                'question' => 'question_2',
+                'reference' => 'image_2',
+            ],
+            [
+                'path' => '2017_Initiation_outil_informatique.pptx.jpg',
+                'question' => 'question_3',
+                'reference' => 'image_3',
+            ],
+            [
+                'path' => '2018_steve_dorian_Intiation_SI.pptx(1).jpg',
+                'question' => 'question_4',
+                'reference' => 'image_4',
             ],
         ];
 
