@@ -20,7 +20,7 @@
                 <div class="card flex-fill text-center">
                     <div class="card-body">
                         <h2 class="h6 text-body-secondary">{{ "player"|trans }}</h2>
-                        <span class="fs-3">{{ session.players|length }}</span>
+                        <span class="fs-3" id="player-count">{{ session.players|length }}</span>
                     </div>
                 </div>
             </div>
@@ -133,6 +133,7 @@
             const list = document.querySelector('#list-user');
             const noData = document.querySelector('#no-data');
             const launchGame = document.querySelector('#start_session');
+            const playerCount = document.querySelector('#player-count');
             updateNoData();
 
             // Cache le message s'il y a au moins un joueur, l'affiche sinon
@@ -141,6 +142,11 @@
                 if ("{{ role|e('js') }}" == 'owner'){
                     launchGame.disabled = list.querySelector('li[id^="player_"]') === null;
                 }
+            }
+            
+            // Cache le message s'il y a au moins un joueur, l'affiche sinon
+            function updateCountPlayer() {
+                playerCount.textContent = list.childElementCount - 1;
             }
 
             function redirectHome() {
@@ -177,10 +183,12 @@
 
                     list.insertBefore(item, noData);
                     updateNoData();
+                    updateCountPlayer();
                     // console.log('user join', action.pseudo);
                 } else if (action.type === 'leave') {
                     document.getElementById(`player_${action.id}`)?.remove();
                     updateNoData();
+                    updateCountPlayer();
                     // console.log('user leave', action.id);
                 } else if (action.type === 'expulsed') {
                     redirectHome();

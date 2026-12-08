@@ -13,6 +13,7 @@ class ThemeType extends AbstractType
     {
         $builder
             ->add('title')
+            ->add('description')
         ;
     }
 

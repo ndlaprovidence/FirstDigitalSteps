@@ -48,8 +48,8 @@
                     <h1 class="h2 m-0">{{ question.text }}</h1>
 
                     <div class="d-flex flex-column gap-2">
-                        {% for answer in question.answers %}
-                            <form action="{{ path('app_question_next', {id: theme.id, index: questionIndex }) }}" method="post" class="d-grid" data-turbo="false">
+                        <form action="{{ path('app_question_next', {id: theme.id, index: questionIndex }) }}" method="post" class="d-grid" data-turbo="false">
+                            {% for answer in question.answers %}
                                 <input type="hidden" name="selected_answer" value="{{ answer.id }}">
 
                                 {% if answered %}
@@ -68,8 +68,8 @@
                                         {{ answer.text }}
                                     </button>
                                 {% endif %}
-                            </form>
-                        {% endfor %}
+                            {% endfor %}
+                        </form>
                     </div>
 
                     {% if answered %}

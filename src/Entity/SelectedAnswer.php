@@ -20,7 +20,7 @@ class SelectedAnswer
     #[ORM\ManyToOne(inversedBy: 'selectedAnswers')]
     private ?Statistic $statistic = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'], nullable: false)]
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
     private ?Answer $answer = null;
 
     public function getId(): ?int
