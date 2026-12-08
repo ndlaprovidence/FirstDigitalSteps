@@ -30,7 +30,7 @@ final class ThemeController extends AbstractController
         $playerId = trim($request->getSession()->get('player_id'));
         $sessionStart = $playerRepository->PlayerExistById($playerId) != "" ? $playerRepository->getPlayerSession($playerId)->isStart() : false ;
 
-        if ($playerRepository->completedThemeForPlayer($playerId) == $themeRepository->count()){
+        if ($playerRepository->completedThemeForPlayer($playerId) == $themeRepository->count() && $themeRepository->count() != 0){
             return $this->redirectToRoute('app_session_salon', [], Response::HTTP_SEE_OTHER);
         }
 
