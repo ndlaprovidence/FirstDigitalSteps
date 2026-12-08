@@ -105,6 +105,202 @@
         <source>Show session</source>
         <target>Afficher la session</target>
       </trans-unit>
+      <trans-unit id="ZeudTnR" resname="Join session">
+        <source>Join session</source>
+        <target>Rejoindre une session</target>
+      </trans-unit>
+      <trans-unit id="lokEUoX" resname="Join">
+        <source>Join</source>
+        <target>Rejoindre</target>
+      </trans-unit>
+      <trans-unit id="ox9NL.v" resname="return to the current session ?">
+        <source>return to the current session ?</source>
+        <target>Retour à la session en cours ?</target>
+      </trans-unit>
+      <trans-unit id="66MUAqF" resname="return to session">
+        <source>return to session</source>
+        <target>Retour à la session</target>
+      </trans-unit>
+      <trans-unit id="YZX3vFh" resname="Answers">
+        <source>Answers</source>
+        <target>Réponses</target>
+      </trans-unit>
+      <trans-unit id="HAdkro0" resname="Add an answer">
+        <source>Add an answer</source>
+        <target>Ajouter une réponse</target>
+      </trans-unit>
+      <trans-unit id="iKS8viu" resname="Progress">
+        <source>Progress</source>
+        <target>Progression</target>
+      </trans-unit>
+      <trans-unit id="fp3usTJ" resname="Next Question">
+        <source>Next Question</source>
+        <target>Question suivante</target>
+      </trans-unit>
+      <trans-unit id="U9uwSKs" resname="Go to Theme">
+        <source>Go to Theme</source>
+        <target>Aller au thème</target>
+      </trans-unit>
+      <trans-unit id="cnzcOY5" resname="Text">
+        <source>Text</source>
+        <target>Texte</target>
+      </trans-unit>
+      <trans-unit id="MIFx.Av" resname="Explication">
+        <source>Explication</source>
+        <target>Explication</target>
+      </trans-unit>
+      <trans-unit id="PL2fcxN" resname="Theme">
+        <source>Theme</source>
+        <target>Thème</target>
+      </trans-unit>
+      <trans-unit id="zM6Ghs7" resname="no answer found">
+        <source>no answer found</source>
+        <target>Aucune réponse trouvée</target>
+      </trans-unit>
+      <trans-unit id="KegaLL2" resname="Question index">
+        <source>Question index</source>
+        <target>Index des questions</target>
+      </trans-unit>
+      <trans-unit id="GjTgUeh" resname="Leave Session">
+        <source>Leave Session</source>
+        <target>Quitter la session</target>
+      </trans-unit>
+      <trans-unit id="T9EA_US" resname="Joinable">
+        <source>Joinable</source>
+        <target>Rejoignable</target>
+      </trans-unit>
+      <trans-unit id="iVpAzM6" resname="player">
+        <source>player</source>
+        <target>Joueur</target>
+      </trans-unit>
+      <trans-unit id="c6Yv6dW" resname="n°">
+        <source>n°</source>
+        <target>N°</target>
+      </trans-unit>
+      <trans-unit id="isqv9Rp" resname="pseudo">
+        <source>pseudo</source>
+        <target>Pseudo</target>
+      </trans-unit>
+      <trans-unit id="wDKsPL3" resname="score">
+        <source>score</source>
+        <target>Score</target>
+      </trans-unit>
+      <trans-unit id="r2FodaT" resname="time">
+        <source>time</source>
+        <target>Temps</target>
+      </trans-unit>
+      <trans-unit id="fMYiLb3" resname="registration date">
+        <source>registration date</source>
+        <target>Date d'inscription</target>
+      </trans-unit>
+      <trans-unit id="ZnkE8KA" resname="no player found">
+        <source>no player found</source>
+        <target>Aucun joueur trouvé</target>
+      </trans-unit>
+      <trans-unit id="7x617g9" resname="Players">
+        <source>Players</source>
+        <target>Joueurs</target>
+      </trans-unit>
+      <trans-unit id="hEk5v5v" resname="Salon">
+        <source>Salon</source>
+        <target>Salon</target>
+      </trans-unit>
+      <trans-unit id="lh6XfOD" resname="no player join">
+        <source>no player join</source>
+        <target>Aucun joueur n'a rejoint</target>
+      </trans-unit>
+      <trans-unit id="9XKf_G_" resname="start session">
+        <source>start session</source>
+        <target>Commencer la session</target>
+      </trans-unit>
+      <trans-unit id="ZzjWjFe" resname="New Session">
+        <source>New Session</source>
+        <target>Nouvelle Session</target>
+      </trans-unit>
+      <trans-unit id="5S_ho8c" resname="Create new Session">
+        <source>Create new Session</source>
+        <target>Créer une nouvelle session</target>
+      </trans-unit>
+      <trans-unit id="rvZuP3e" resname="back to présentation page">
+        <source>back to présentation page</source>
+        <target>Retour à la page de présentation</target>
+      </trans-unit>
+      <trans-unit id="USmuylR" resname="Thème">
+        <source>Thème</source>
+        <target>Thème</target>
+      </trans-unit>
+      <trans-unit id="_aQQ8A7" resname="no theme found">
+        <source>no theme found</source>
+        <target>Aucun thème trouvé</target>
+      </trans-unit>
+      <trans-unit id=".zZzsFp" resname="Title">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="NMmVjl0" resname="Description">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id=".vVxupi" resname="Theme index">
+        <source>Theme index</source>
+        <target>Index des thèmes</target>
+      </trans-unit>
+      <trans-unit id="WVi4e0L" resname="Choisissez un thème">
+        <source>Choisissez un thème</source>
+        <target>Choisissez un thème</target>
+      </trans-unit>
+      <trans-unit id="ExFLJqx" resname="Home">
+        <source>Home</source>
+        <target>Accueil</target>
+      </trans-unit>
+      <trans-unit id="Q909vpb" resname="previous">
+        <source>previous</source>
+        <target>Précédent</target>
+      </trans-unit>
+      <trans-unit id="gefhnBC" resname="Next">
+        <source>Next</source>
+        <target>Suivant</target>
+      </trans-unit>
+      <trans-unit id="LC2QyQr" resname="Start Question">
+        <source>Start Question</source>
+        <target>Commencer la question</target>
+      </trans-unit>
+      <trans-unit id="VKrWoPi" resname="Image">
+        <source>Image</source>
+        <target>Image</target>
+      </trans-unit>
+      <trans-unit id="9wU5PTF" resname="Player index">
+        <source>Player index</source>
+        <target>Index des joueurs</target>
+      </trans-unit>
+      <trans-unit id="KizziD1" resname="Pseudo">
+        <source>Pseudo</source>
+        <target>Pseudo</target>
+      </trans-unit>
+      <trans-unit id="93frti4" resname="Date_inscription">
+        <source>Date_inscription</source>
+        <target>Date d'inscription</target>
+      </trans-unit>
+      <trans-unit id="1DLFr_b" resname="Temps">
+        <source>Temps</source>
+        <target>Temps</target>
+      </trans-unit>
+      <trans-unit id="uRWqG15" resname="Score">
+        <source>Score</source>
+        <target>Score</target>
+      </trans-unit>
+      <trans-unit id="gaJO4By" resname="New Player">
+        <source>New Player</source>
+        <target>Nouveau joueur</target>
+      </trans-unit>
+      <trans-unit id="3A2FqVW" resname="Create new Player">
+        <source>Create new Player</source>
+        <target>Créer un nouveau joueur</target>
+      </trans-unit>
+      <trans-unit id="01ZVJ1T" resname="Back to présentation page">
+        <source>Back to présentation page</source>
+        <target>Retour à la page de présentation</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
