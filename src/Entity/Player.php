@@ -73,6 +73,15 @@ class Player
         return $this->temps;
     }
 
+    public function addTemps(int $secondes): static
+    {
+        $temps = $this->temps ? clone $this->temps : new \DateTime('00:00:00');
+        $temps->modify("+{$secondes} seconds");
+        $this->temps = $temps;
+
+        return $this;
+    }
+
     public function setTemps(?\DateTime $temps): static
     {
         $this->temps = $temps;

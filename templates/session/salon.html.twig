@@ -7,54 +7,102 @@
 
         <h1 class="text-center m-0">{{ "Salon"|trans }}</h1>
 
-        <div class="d-flex flex-column flex-md-row gap-4">
+        <div class="container py-4 d-flex flex-column gap-4">
 
-            {# Code de la session #}
-            <div class="card">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center px-5">
-                    <h2 class="h5 text-body-secondary">{{ "Code"|trans }}</h2>
-                    <span class="fs-1 fw-bold">{{ session.Code }}</span>
+            {# Informations #}
+            <div class="d-flex flex-column flex-md-row gap-3">
+                <div class="card flex-fill text-center">
+                    <div class="card-body">
+                        <h2 class="h6 text-body-secondary">{{ "Code"|trans }}</h2>
+                        <span class="fs-3 fw-bold">{{ session.Code }}</span>
+                    </div>
+                </div>
+                <div class="card flex-fill text-center">
+                    <div class="card-body">
+                        <h2 class="h6 text-body-secondary">{{ "player"|trans }}</h2>
+                        <span class="fs-3" id="player-count">{{ session.players|length }}</span>
+                    </div>
                 </div>
             </div>
+            
+            {% if session.start == false %}
+                {# Liste des joueurs #}
+                <div class="card flex-grow-1">
+                    <div class="card-body d-flex flex-column gap-3">
+                        <h2 class="h5 m-0">{{ "player"|trans }}</h2>
 
-            {# Liste des joueurs #}
-            <div class="card flex-grow-1">
-                <div class="card-body d-flex flex-column gap-3">
-                    <h2 class="h5 m-0">{{ "player"|trans }}</h2>
-
-                    {% if role == 'player' %}
-                        <ul class="list-unstyled d-flex flex-wrap gap-2 m-0"
-                            id="list-user"
-                            data-prototype='<li class="border rounded px-3 py-2" id="player_[id]"><span data-pseudo></span></li>'>
-                            {% for player in session.players %}
-                                <li class="border rounded px-3 py-2" id="player_{{ player.id }}">
-                                    <span data-pseudo>{{ player.pseudo }}</span>
-                                </li>
-                            {% endfor %}
-                            <li class="text-body-secondary" id="no-data" {% if session.players|length > 0 %}hidden{% endif %}>
-                                {{ "no player found"|trans }}
-                            </li>
-                        </ul>
-                    {% else %}
-                        <form action="{{ path('app_session_salon_expulse') }}" method="POST">
-                            <input type="hidden" name="_token" value="{{ csrf_token('expulse') }}">
+                        {% if role == 'player' %}
                             <ul class="list-unstyled d-flex flex-wrap gap-2 m-0"
                                 id="list-user"
-                                data-prototype='<li class="d-flex align-items-center gap-2 border rounded p-2" id="player_[id]"><span data-pseudo></span><button type="submit" name="player_id" value="[id]" class="btn btn-sm btn-outline-danger">X</button></li>'>
+                                data-prototype='<li class="border rounded px-3 py-2" id="player_[id]"><span data-pseudo></span></li>'>
                                 {% for player in session.players %}
-                                    <li class="d-flex align-items-center gap-2 border rounded p-2" id="player_{{ player.id }}">
+                                    <li class="border rounded px-3 py-2" id="player_{{ player.id }}">
                                         <span data-pseudo>{{ player.pseudo }}</span>
-                                        <button type="submit" name="player_id" value="{{ player.id }}" class="btn btn-sm btn-outline-danger">X</button>
                                     </li>
                                 {% endfor %}
                                 <li class="text-body-secondary" id="no-data" {% if session.players|length > 0 %}hidden{% endif %}>
-                                    {{ "no player join"|trans }}
+                                    {{ "no player found"|trans }}
                                 </li>
                             </ul>
-                        </form>
-                    {% endif %}
+                        {% else %}
+                            <form action="{{ path('app_session_salon_expulse') }}" method="POST">
+                                <input type="hidden" name="_token" value="{{ csrf_token('expulse') }}">
+                                <ul class="list-unstyled d-flex flex-wrap gap-2 m-0"
+                                    id="list-user"
+                                    data-prototype='<li class="d-flex align-items-center gap-2 border rounded p-2" id="player_[id]"><span data-pseudo></span><button type="submit" name="player_id" value="[id]" class="btn btn-sm btn-outline-danger">X</button></li>'>
+                                    {% for player in session.players %}
+                                        <li class="d-flex align-items-center gap-2 border rounded p-2" id="player_{{ player.id }}">
+                                            <span data-pseudo>{{ player.pseudo }}</span>
+                                            <button type="submit" name="player_id" value="{{ player.id }}" class="btn btn-sm btn-outline-danger">X</button>
+                                        </li>
+                                    {% endfor %}
+                                    <li class="text-body-secondary" id="no-data" {% if session.players|length > 0 %}hidden{% endif %}>
+                                        {{ "no player join"|trans }}
+                                    </li>
+                                </ul>
+                            </form>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
+            {% else %}
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="h5 m-0">{{ "player"|trans }}</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{{ "n°"|trans }}</th>
+                                    <th>{{ "pseudo"|trans }}</th>
+                                    <th>{{ "score"|trans }}</th>
+                                    <th>{{ "time"|trans }}</th>
+                                    <th>{{ "registration date"|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% set top = 0 %}
+                                {% for player in session.players|sort((a, b) => b.score <=> a.score) %}
+                                    {% set top = top + 1 %}
+                                    <tr>
+                                        <td>{{ top }}</td>
+                                        <td class="fw-semibold">{{ player.pseudo }}</td>
+                                        <td>{{ player.score }}</td>
+                                        <td>{{ player.temps ? player.temps|date('H:i:s') : '-' }}</td>
+                                        <td>{{ player.dateInscription ? player.dateInscription|date('d/m/Y H:i') : '-' }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center text-body-secondary py-3">
+                                            {{ "no player found"|trans }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
         </div>
 
         {# Actions #}
@@ -85,6 +133,7 @@
             const list = document.querySelector('#list-user');
             const noData = document.querySelector('#no-data');
             const launchGame = document.querySelector('#start_session');
+            const playerCount = document.querySelector('#player-count');
             updateNoData();
 
             // Cache le message s'il y a au moins un joueur, l'affiche sinon
@@ -93,6 +142,11 @@
                 if ("{{ role|e('js') }}" == 'owner'){
                     launchGame.disabled = list.querySelector('li[id^="player_"]') === null;
                 }
+            }
+            
+            // Cache le message s'il y a au moins un joueur, l'affiche sinon
+            function updateCountPlayer() {
+                playerCount.textContent = list.childElementCount - 1;
             }
 
             function redirectHome() {
@@ -129,10 +183,12 @@
 
                     list.insertBefore(item, noData);
                     updateNoData();
+                    updateCountPlayer();
                     // console.log('user join', action.pseudo);
                 } else if (action.type === 'leave') {
                     document.getElementById(`player_${action.id}`)?.remove();
                     updateNoData();
+                    updateCountPlayer();
                     // console.log('user leave', action.id);
                 } else if (action.type === 'expulsed') {
                     redirectHome();

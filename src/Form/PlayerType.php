@@ -14,12 +14,18 @@ class PlayerType extends AbstractType
         $builder
             ->add('Pseudo')
         ;
+        if ($options['show_data']) {
+            $builder
+                ->add('Score')
+                ->add('Score');
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Player::class,
+            'show_data' => false
         ]);
     }
 }
