@@ -3,9 +3,8 @@
 namespace App\DataFixtures;
 
 use App\Entity\Slide;
-use App\Entity\Slideshow;
+use App\Entity\SlideShow;
 use App\Entity\Image;
-use App\Entity\Theme;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
