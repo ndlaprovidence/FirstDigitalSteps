@@ -24,6 +24,9 @@ class Answer
     #[ORM\ManyToOne(inversedBy: 'answers')]
     private ?Question $question = null;
 
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    private ?SelectedAnswer $selectedAnswer = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -61,6 +64,23 @@ class Answer
     public function setQuestion(?Question $question): static
     {
         $this->question = $question;
+
+        return $this;
+    }
+
+    public function getSelectedAnswer() : ?SelectedAnswer
+    {
+        return $this->selectedAnswer;
+    }
+
+    public function setSelectedAnswer(SelectedAnswer $selectedAnswer) : ? static
+    {
+        // set the owning side of the relation if necessary
+        if ($selectedAnswer->getAnswer() !== $this) {
+            $selectedAnswer->setAnswer($this);
+        }
+
+        $this->selectedAnswer = $selectedAnswer;
 
         return $this;
     }

@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\SelectedAnswer;
 use App\Entity\Answer;
 use App\Repository\AnswerRepository;
 use App\Form\AnswerType;
@@ -28,6 +29,7 @@ final class AnswerController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $answer = new Answer();
+        $answer->setSelectedAnswer(new SelectedAnswer());
         $form = $this->createForm(AnswerType::class, $answer);
         $form->handleRequest($request);
 

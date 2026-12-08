@@ -15,20 +15,23 @@ class AnswerType extends AbstractType
     {
         $builder
             ->add('text')
-            ->add('isRight')
-            ->add('question', EntityType::class, [
-                'class' => Question::class,
-                'choice_label' => static function (Question $question): string {
-                    return trim($question->getId() . ') ' . $question->getText());
-                },
-            ])
-        ;
+            ->add('isRight');
+        
+        if ( $options['show_Question'] ) {
+            $builder
+                ->add('question', EntityType::class, [
+                    'class' => Question::class,
+                    'choice_label' => 'id',
+                ])
+            ;
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Answer::class,
+            'show_Question' => true
         ]);
     }
 }

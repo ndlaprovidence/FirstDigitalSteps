@@ -2,12 +2,14 @@
 
 namespace App\Controller;
 
+use App\Entity\Statistic;
 use App\Entity\Question;
 use App\Entity\Theme;
 use App\Form\QuestionType;
 use App\Repository\QuestionRepository;
 use App\Repository\PlayerRepository;
 use App\Repository\AnswerRepository;
+use App\Service\Statistics;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class QuestionController extends AbstractController
 {    
     #[Route('/next/{id}/{index}', name: 'app_question_next', requirements: ['id' => '\d+','index' => '\d+'], methods: ['GET','POST'])]
-    public function next(Request $request, Theme $theme, int $index = 1, PlayerRepository $playerRepository, AnswerRepository $answerRepository, EntityManagerInterface $entityManager): Response
+    public function next(Request $request, Theme $theme, int $index = 1, PlayerRepository $playerRepository, AnswerRepository $answerRepository, Statistics $statistics, EntityManagerInterface $entityManager): Response
     {
         $playerId = trim($request->getSession()->get('player_id'));
 
@@ -70,17 +72,21 @@ final class QuestionController extends AbstractController
         $questionIndex = $index;
 
         if ($request->isMethod('POST')) {
-            if ($index === $questionCount) {
-                $player->addCompletedTheme($theme->getId());
-                $entityManager->flush();
-            }
 
             $selectAnswer = $request->request->get('selected_answer');
             $answer = $answerRepository->findOneBy(['id' => $selectAnswer]);
             if ($answer->isRight()){
                 $player->addScore(1);
             }
+
+            $statistics->updateStat($request->getSession(), $answer);
+
             $explication = $questions[ $questionIndex - 1 ]->getExplication();
+
+            if ($index === $questionCount) {
+                $player->addCompletedTheme($theme->getId());
+            }
+            $entityManager->flush();
 
             return $this->render('question/start.html.twig', [
                 'theme' => $theme,
@@ -91,6 +97,7 @@ final class QuestionController extends AbstractController
                 'explication' => $explication,
             ]);
         }
+        $request->getSession()->set('start_question_at', time());
 
         return $this->render('question/start.html.twig', [
             'theme' => $theme,
@@ -114,6 +121,7 @@ final class QuestionController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $question = new Question();
+        $question->setStatistic(new Statistic());
         $form = $this->createForm(QuestionType::class, $question);
         $form->handleRequest($request);
 
