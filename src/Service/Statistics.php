@@ -72,10 +72,10 @@ class Statistics
             $update = new Update(
                 'session_'.$sessionTarget->getCode(),
                 json_encode(["action"=>[
-                    "type"=>"update",
+                    "type"=>"up",
                     "id"=>$playerId,
                     "Score"=>$player->getScore(),
-                    "temps"=>$player->getTemps(),
+                    "temps"=>$player->getTemps()->format('H:i:s'),
                     ]]),
             );
             $this->hub->publish($update);

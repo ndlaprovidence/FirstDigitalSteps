@@ -80,15 +80,15 @@
                                     <th>{{ "registration date"|trans }}</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="dashboard-player">
                                 {% set top = 0 %}
                                 {% for player in session.players|sort((a, b) => b.score <=> a.score) %}
                                     {% set top = top + 1 %}
-                                    <tr>
-                                        <td>{{ top }}</td>
+                                    <tr id="player_{{ player.id }}">
+                                        <td id="player_{{ player.id }}_top">{{ top }}</td>
                                         <td class="fw-semibold">{{ player.pseudo }}</td>
-                                        <td>{{ player.score }}</td>
-                                        <td>{{ player.temps ? player.temps|date('H:i:s') : '-' }}</td>
+                                        <td id="player_{{ player.id }}_score">{{ player.score }}</td>
+                                        <td id="player_{{ player.id }}_temps">{{ player.temps ? player.temps|date('H:i:s') : '-' }}</td>
                                         <td>{{ player.dateInscription ? player.dateInscription|date('d/m/Y H:i') : '-' }}</td>
                                     </tr>
                                 {% else %}
@@ -149,6 +149,29 @@
             launchGame?.form?.addEventListener('submit', () => {
                 dfsEventSource.close();
             });
+            {% else %}
+                const dashboarbPlayer = document.querySelector('#dashboard-player');
+
+                let dataPlayer = [
+                    {% for player in session.players|sort((a, b) => b.score <=> a.score) %}
+                        {'id' : {{ player.id }},
+                        'pseudo': '{{ player.pseudo }}',
+                        'score': {{ player.score }},
+                        'temps': '{{ player.temps ? player.temps|date('H:i:s') : '-' }}',
+                        'dateInscription': '{{ player.dateInscription ? player.dateInscription|date('d/m/Y H:i') : '-' }}'},
+                    {% endfor %}
+                    ];
+                // console.log(dataPlayer);
+
+                function toSeconde(temps) {
+                    if ( !temps || temps === '-' ) { return Infinity; }
+                    const [h, m, s] = temps.split(':').map(Number);
+                    return h * 3600 + m * 60 + s ;
+                }
+
+                function sortPlayer(players){
+                    return players.sort((a, b) => b.score - a.score || a.temps - b.temps );
+                }
             {% endif %}
             
             // Cache le message s'il y a au moins un joueur, l'affiche sinon
@@ -209,7 +232,41 @@
                     } else {
                         document.getElementById(`start_session`)?.remove();
                     }
-                } else {
+                } 
+                {% if session.start == true %}
+                    else if (action.type === 'up') {
+
+                        const current = dataPlayer.find( player => player.id == action.id );
+                        if ( !current ){ return; }
+
+                        current.score = action.Score;
+                        current.temps = action.temps;
+                        sortPlayer(dataPlayer);
+
+                        function setText(id, content) {
+                            const td = document.getElementById(id);
+                            if (td) {
+                                td.textContent = content;
+                            }
+                        }
+
+                        const tbody = document.getElementById('dashboard-player');
+
+                        dataPlayer.forEach((player, index) => {
+                            const top = index + 1
+                            const tr = document.getElementById(`player_${player.id}`);
+                            if (tr) { tbody.appendChild(tr); }
+
+                            setText(`player_${player.id}_top`, top);
+                            if ( player.id == action.id ) {
+                                setText(`player_${player.id}_score`, player.score);
+                                setText(`player_${player.id}_temps`, player.temps);
+                            }
+                            // console.log(`${player.pseudo} | ${player.score} | ${player.temps}`);
+                        });
+                    }
+                {% endif %}
+                else {
                     console.log(action);
                 }
             };
