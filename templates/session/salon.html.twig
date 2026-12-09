@@ -134,6 +134,8 @@
             const noData = document.querySelector('#no-data');
             const launchGame = document.querySelector('#start_session');
             const playerCount = document.querySelector('#player-count');
+
+            {% if session.start == false %}
             updateNoData();
 
             // Cache le message s'il y a au moins un joueur, l'affiche sinon
@@ -143,6 +145,11 @@
                     launchGame.disabled = list.querySelector('li[id^="player_"]') === null;
                 }
             }
+
+            launchGame?.form?.addEventListener('submit', () => {
+                dfsEventSource.close();
+            });
+            {% endif %}
             
             // Cache le message s'il y a au moins un joueur, l'affiche sinon
             function updateCountPlayer() {
@@ -182,12 +189,16 @@
                     item.querySelector('[data-pseudo]').textContent = action.pseudo;
 
                     list.insertBefore(item, noData);
-                    updateNoData();
+                    {% if session.start == false %}
+                        updateNoData();
+                    {% endif %}
                     updateCountPlayer();
                     // console.log('user join', action.pseudo);
                 } else if (action.type === 'leave') {
                     document.getElementById(`player_${action.id}`)?.remove();
-                    updateNoData();
+                    {% if session.start == false %}
+                        updateNoData();
+                    {% endif %}
                     updateCountPlayer();
                     // console.log('user leave', action.id);
                 } else if (action.type === 'expulsed') {

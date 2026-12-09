@@ -72,7 +72,7 @@ class Statistics
             $update = new Update(
                 'session_'.$sessionTarget->getCode(),
                 json_encode(["action"=>[
-                    "type"=>"up",
+                    "type"=>"update",
                     "id"=>$playerId,
                     "Score"=>$player->getScore(),
                     "temps"=>$player->getTemps(),
