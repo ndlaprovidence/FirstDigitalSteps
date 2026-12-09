@@ -82,7 +82,7 @@
                             </thead>
                             <tbody id="dashboard-player">
                                 {% set top = 0 %}
-                                {% for player in session.players|sort((a, b) => b.score <=> a.score) %}
+                                {% for player in session.players|sort((a, b) => a.temps <=> b.temps)|sort((a, b) => b.score <=> a.score)  %}
                                     {% set top = top + 1 %}
                                     <tr id="player_{{ player.id }}">
                                         <td id="player_{{ player.id }}_top">{{ top }}</td>
@@ -153,7 +153,7 @@
                 const dashboarbPlayer = document.querySelector('#dashboard-player');
 
                 let dataPlayer = [
-                    {% for player in session.players|sort((a, b) => b.score <=> a.score) %}
+                    {% for player in session.players|sort((a, b) => a.temps <=> b.temps)|sort((a, b) => b.score <=> a.score) %}
                         {'id' : {{ player.id }},
                         'pseudo': '{{ player.pseudo }}',
                         'score': {{ player.score }},
@@ -170,7 +170,7 @@
                 }
 
                 function sortPlayer(players){
-                    return players.sort((a, b) => b.score - a.score || a.temps - b.temps );
+                    return players.sort((a, b) => b.score - a.score || b.temps - a.temps );
                 }
             {% endif %}
             
