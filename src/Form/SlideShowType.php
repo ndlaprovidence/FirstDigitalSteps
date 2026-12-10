@@ -18,7 +18,9 @@ class SlideShowType extends AbstractType
             ->add('title')
             ->add('Image', EntityType::class, [
                 'class' => Image::class,
-                'choice_label' => 'id',
+                'choice_label' => static function (Image $image){
+                    return $image->getPath();
+                },
                 'label' => 'Images (facultatif)',
                 'multiple' => true,
                 'required' => false,

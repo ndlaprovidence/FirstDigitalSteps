@@ -14,7 +14,7 @@
         {% endfor %}
     </ul>
 
-    <button type="button" class="add_item_link" data-collection-holder-class="answers">{{'Add an answer'|trans}}</button>
+    <button type="button" class="add_item_link btn" data-collection-holder-class="answers">{{'Add an answer'|trans}}</button>
 
-    <button type="submit btn-success">{{ button_label|default('Save') }}</button>
+    <button type="submit" class="btn">{{ button_label|default('Save') }}</button>
 {{ form_end(form) }}

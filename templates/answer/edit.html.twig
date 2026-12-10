@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Response{% endblock %}
+{% block title %}{{"Edit Response"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Edit Response</h1>
+    <h1>{{"Edit Response"|trans}}</h1>
 
     {{ include('answer/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('app_answer_index') }}">back to list</a>
+    <a href="{{ path('app_answer_index') }}">{{"back to list"|trans}}</a>
 
     {{ include('answer/_delete_form.html.twig') }}
 {% endblock %}
