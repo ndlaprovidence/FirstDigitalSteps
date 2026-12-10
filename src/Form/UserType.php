@@ -14,6 +14,7 @@ class UserType extends AbstractType
     {
         $builder
             ->add('email')
+            ->add('isVerified')
             ->add('roles', ChoiceType::class, [
                 'choices' => [
                     'User' => 'ROLE_USER',
@@ -22,16 +23,17 @@ class UserType extends AbstractType
                 ],
                 'multiple' => true,
                 'expanded' => true,
-            ])
-            ->add('password')
-            ->add('isVerified')
-        ;
+            ]);
+        if ($options['new']){
+            $builder->add('password');
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => User::class,
+            'data_class' => User::class, 
+            'new' => true
         ]);
     }
 }
