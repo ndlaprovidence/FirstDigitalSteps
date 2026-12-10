@@ -75,7 +75,7 @@ class Statistics
                     "type"=>"up",
                     "id"=>$playerId,
                     "Score"=>$player->getScore(),
-                    "temps"=>$player->getTemps(),
+                    "temps"=>$player->getTemps()->format('H:i:s'),
                     ]]),
             );
             $this->hub->publish($update);
