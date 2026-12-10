@@ -30,6 +30,9 @@ class Session
     #[ORM\Column]
     private ?bool $start = null;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $create_at = null;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
@@ -102,6 +105,18 @@ class Session
     public function setStart(bool $start): static
     {
         $this->start = $start;
+
+        return $this;
+    }
+
+    public function getCreateAt(): ?\DateTimeImmutable
+    {
+        return $this->create_at;
+    }
+
+    public function setCreateAt(\DateTimeImmutable $create_at): static
+    {
+        $this->create_at = $create_at;
 
         return $this;
     }

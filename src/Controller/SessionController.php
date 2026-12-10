@@ -34,6 +34,7 @@ final class SessionController extends AbstractController
         $session = new Session();
         $session->setJoinable(true);
         $session->setStart(false);
+        $session->setCreateAt(new \DateTimeImmutable());
         $form = $this->createForm(SessionType::class, $session);
         $form->handleRequest($request);
         

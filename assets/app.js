@@ -86,6 +86,7 @@ document.addEventListener('turbo:load', () => {
   function addAnswerFormDeleteLink(item) {
     const removeFormButton = document.createElement('button');
     removeFormButton.innerText = 'Supprimer cette réponse';
+    removeFormButton.className = 'btn btn-danger';
 
     item.append(removeFormButton);
 
