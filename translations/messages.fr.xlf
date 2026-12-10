@@ -301,6 +301,26 @@
         <source>Back to présentation page</source>
         <target>Retour à la page de présentation</target>
       </trans-unit>
+      <trans-unit id="FgrRCfN" resname="Response">
+        <source>Response</source>
+        <target>Réponse</target>
+      </trans-unit>
+      <trans-unit id="shjbI1o" resname="IsRight">
+        <source>IsRight</source>
+        <target>Est Correct</target>
+      </trans-unit>
+      <trans-unit id="rkOpiYz" resname="Edit Response">
+        <source>Edit Response</source>
+        <target>Modifier la réponse</target>
+      </trans-unit>
+      <trans-unit id="nU2.q5M" resname="New Response">
+        <source>New Response</source>
+        <target>Nouvelle réponse</target>
+      </trans-unit>
+      <trans-unit id="y3dtrUw" resname="Create new Response">
+        <source>Create new Response</source>
+        <target>Créer une nouvelle réponse</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
