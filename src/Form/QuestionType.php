@@ -4,11 +4,14 @@ namespace App\Form;
 
 use App\Entity\Question;
 use App\Entity\Theme;
+use App\Entity\Image;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class QuestionType extends AbstractType
 {
@@ -27,7 +30,29 @@ class QuestionType extends AbstractType
                 'allow_add' => true,
                 'allow_delete' => true,
                 'by_reference' => false,
+            ])
+            ->add('Image', EntityType::class, [
+                'class' => Image::class,
+                'choice_label' => 'path',
+                'label' => 'Images (facultatif)',
+                'multiple' => true,
+                'required' => false,
+            ])
+            ->add('imageFiles', FileType::class, [
+                'label' => 'Ajouter des images',
+                'mapped' => false,
+                'multiple' => true,
+                'required' => false,
+                'constraints' => [
+                    new Assert\All([
+                        new Assert\File(
+                            maxSize: '5M',
+                            mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+                        ),
+                    ]),
+                ],
             ]);
+            
     }
 
     public function configureOptions(OptionsResolver $resolver): void
