@@ -27,6 +27,11 @@ class ThemeRepository extends ServiceEntityRepository
         return null; // tous les thèmes sont terminés
     }
 
+    public function getTheme(int $id): ?Theme
+    {
+        return $this->findOneBy(['id' => $id]);
+    }
+
 //    /**
 //     * @return Theme[] Returns an array of Theme objects
 //     */
