@@ -54,7 +54,7 @@ final class PlayerController extends AbstractController
         $player->setScore(0);
         $player->setTemps(new \DateTime('00:00:00'));
         $player->setThemeProgress(0);
-        $player->setQuestionProgress(0);
+        $player->setQuestionProgress(1);
         $form = $this->createForm(PlayerType::class, $player);
         $form->handleRequest($request);
 
