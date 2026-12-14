@@ -22,7 +22,7 @@ class ThemeFixtures extends Fixture
         // theme 'theme2'
         $theme2 = new Theme();
         $theme2->setTitle("Matériel informatique")
-                ->setDescription("Comment informer d'une panne, consignes d'utilisation du matériel (le respect, na pas manger ou boire à proximité, la remise en place apèrs utilisation, na pas connecter un ordinateur personnel sur une prise réseau du lycée, ...), ...");
+                ->setDescription("Comment informer d'une panne, consignes d'utilisation du matériel (le respect, ne pas manger ou boire à proximité, la remise en place après utilisation, ne pas connecter un ordinateur personnel sur une prise réseau du lycée, ...), ...");
         $manager->persist($theme2);
         $this->addReference('Matériel_informatique', $theme2);
 
@@ -31,7 +31,7 @@ class ThemeFixtures extends Fixture
         // theme 'theme3'
         $theme3 = new Theme();
         $theme3->setTitle("Interdiction")
-                ->setDescription("Les sites interdits, les actions interdites (téléchargement, piratage), les protections miose en place au lycée, la surveillance du lycée, ...");
+                ->setDescription("Les sites interdits, les actions interdites (téléchargement, piratage), les protections mise en place au lycée, la surveillance du lycée, ...");
         $manager->persist($theme3);
         $this->addReference('Interdiction', $theme3);
 
