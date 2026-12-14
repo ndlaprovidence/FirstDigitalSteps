@@ -26,21 +26,33 @@ class DiapoFixtures extends Fixture implements DependentFixtureInterface
                 'diaporama' => 'diaporama_1',
             ],
             [
+                'title' => 'Utilisation_des_ordinateurs_du_lycée_slide_2',
+                'position' => 2,
+                'image' => 'image_2',
+                'diaporama' => 'diaporama_1',
+            ],
+            [
+                'title' => 'Utilisation_des_ordinateurs_du_lycée_slide_3',
+                'position' => 3,
+                'image' => 'image_3',
+                'diaporama' => 'diaporama_1',
+            ],
+            [
                 'title' => 'Matériel_informatique_slide_1',
                 'position' => 1,
-                'image' => 'image_2',
+                'image' => 'image_4',
                 'diaporama' => 'diaporama_2',
             ],
             [
                 'title' => 'Interdiction',
                 'position' => 1,
-                'image' => 'image_3',
+                'image' => 'image_5',
                 'diaporama' => 'diaporama_3',
             ],
             [
                 'title' => 'Sécurité_informatique',
                 'position' => 1,
-                'image' => 'image_4',
+                'image' => 'image_6',
                 'diaporama' => 'diaporama_4',
             ],
         ];
