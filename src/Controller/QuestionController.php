@@ -54,7 +54,7 @@ final class QuestionController extends AbstractController
 
         $questionProgress = $player->getQuestionProgress();
         
-        if ($index < $questionProgress || $index > $questionProgress + 1) {
+        if ($index < $questionProgress || $index > $questionProgress) {
             return $this->redirectToRoute('app_question_next', [
                 'id' => $theme->getId(),
                 'index' => $questionProgress,
@@ -72,6 +72,9 @@ final class QuestionController extends AbstractController
         $questionIndex = $index;
 
         if ($request->isMethod('POST')) {
+
+            $player->setQuestionProgress($index+1);
+            $entityManager->flush();
 
             $selectAnswer = $request->request->get('selected_answer');
             $answer = $answerRepository->findOneBy(['id' => $selectAnswer]);
