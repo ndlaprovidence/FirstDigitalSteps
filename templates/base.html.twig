@@ -55,11 +55,12 @@
                     <a class="nav-link" aria-current="page" href={{ path(name="app_theme_select") }}>{{"Diaporama"|trans}}</a>
                     </li>
                     {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
-                    {% if codeSession === "" %}
+                    {% set playerId = app.session.get("player_id") is empty ? "" : app.session.get("player_id") %} 
+                    {% if codeSession === "" and is_granted('ROLE_ADMIN')%}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_session_new') }}">{{'Create session'|trans}}</a>
                         </li>
-                    {% else %}
+                    {% elseif playerId !== "" or codeSession !== "" %}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_session_salon') }}">{{'Show session'|trans}}</a>
                         </li>

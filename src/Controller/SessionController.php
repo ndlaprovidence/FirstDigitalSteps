@@ -31,6 +31,7 @@ final class SessionController extends AbstractController
     #[Route('/new', name: 'app_session_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, SessionLeaver $leaver): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         $session = new Session();
         $session->setJoinable(true);
         $session->setStart(false);
@@ -91,6 +92,7 @@ final class SessionController extends AbstractController
     #[Route('/salon/start', name: 'app_session_start', methods: ['POST'])]
     public function start(Request $request, SessionRepository $sessionRepository, EntityManagerInterface $entityManager, HubInterface $hub, SessionLeaver $leaver): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
         if (!$this->isCsrfTokenValid('start_session', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException();
         }
