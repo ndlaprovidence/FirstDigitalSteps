@@ -1,3 +1,17 @@
 body {
     background-color: skyblue;
 }
+
+@media (max-width: 991.98px) {
+    .navbar .navbar-collapse {
+        padding-top: 0.75rem;
+    }
+
+    .navbar .navbar-nav {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .navbar .dropdown-menu {
+        width: 100%;
+    }
+}
