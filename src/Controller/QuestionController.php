@@ -34,14 +34,6 @@ final class QuestionController extends AbstractController
         }
         $player = $playerRepository->getPlayerById($playerId);
 
-
-        $ThemeIndex = $player->getThemeProgress();
-
-        if ($ThemeIndex !== $theme->getId() or $ThemeIndex !==0) {
-            $theme = $themeRepository->findOneBy(['id' => $themeRepository->findCurrentThemeId($player->getCompletedThemes())]);
-            // $player->setThemeProgress($ThemeIndex);
-            $entityManager->flush();
-        }
         $questions = $theme->getQuestions();
         $question = $questions === false ? [] : $questions->toArray();
         $questionCount = count($question);
@@ -53,9 +45,12 @@ final class QuestionController extends AbstractController
             ]);
         }
 
-        $questionProgress = $player->getQuestionProgress();
-        
-        if ($index < $questionProgress || $index > $questionProgress) {
+        $questionProgress = max(1, (int) $player->getQuestionProgress());
+
+        if ($index < 1 || $index < $questionProgress || $index > $questionProgress) {
+            $player->setQuestionProgress($questionProgress);
+            $entityManager->flush();
+
             return $this->redirectToRoute('app_question_next', [
                 'id' => $theme->getId(),
                 'index' => $questionProgress,
