@@ -28,20 +28,24 @@
         {# Actions #}
         <div class="d-flex flex-column flex-md-row justify-content-center gap-4">
 
-            {# Rejoindre une session #}
-            <div class="card flex-fill">
-                <div class="card-body d-flex flex-column justify-content-between gap-3">
-                    <label for="sessionCode" class="form-label h5 m-0">{{ "Join session"|trans }}</label>
-
-                    <form method="get" action="{{ path('app_player_new') }}" class="d-flex gap-2">
-                        <input type="text" id="sessionCode" name="sessionCode" class="form-control" required>
-                        <button type="submit" class="btn btn-primary">{{ "Join"|trans }}</button>
-                    </form>
+            {# Si l'utilisateur est administrateur #}
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="card flex-fill">
+                    <div class="card-body d-flex flex-column justify-content-between gap-3">
+                        <label for="session_Code" class="form-label h5 m-0">{{ "Create a new session"|trans }}</label>
+                            <form method="post" action="{{ path('app_session_new') }}" class="d-flex gap-2">
+                                {{ form_widget(form.Code) }}
+                                <button type="submit" class="btn btn-primary">{{ "Create"|trans }}</button>
+                            {{ form_end(form) }}
+                        </form>
+                    </div>
                 </div>
-            </div>
+            {% endif %}
 
             {# Retourner à la session en cours #}
-            {% if app.session.get('player_id') is not empty %}
+            {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
+            {% set playerId = app.session.get("player_id") is empty ? "" : app.session.get("player_id") %} 
+            {% if playerId !== "" or codeSession !== "" %}
                 <div class="card flex-fill">
                     <div class="card-body d-flex flex-column justify-content-between align-items-start gap-3">
                         <h2 class="h5 m-0">{{ "return to the current session ?"|trans }}</h2>
@@ -50,8 +54,19 @@
                         </a>
                     </div>
                 </div>
-            {% endif %}
+            {% else %}
+                {# Rejoindre une session #}
+                <div class="card flex-fill">
+                    <div class="card-body d-flex flex-column justify-content-between gap-3">
+                        <label for="sessionCode" class="form-label h5 m-0">{{ "Join session"|trans }}</label>
 
+                        <form method="get" action="{{ path('app_player_new') }}" class="d-flex gap-2">
+                            <input type="text" id="sessionCode" name="sessionCode" class="form-control" required>
+                            <button type="submit" class="btn btn-primary">{{ "Join"|trans }}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

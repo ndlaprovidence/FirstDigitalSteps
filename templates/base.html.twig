@@ -41,9 +41,7 @@
                         <li><a class="dropdown-item" href="{{ path('app_slide_index') }}">{{'Slide'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_image_index') }}">{{'Image'|trans}}</a></li>
                         <li><a class="dropdown-item" href="{{ path('app_question_index') }}">{{'Question'|trans}}</a></li>
-                        {# <li><a class="dropdown-item" href="{{ path('app_answer_index') }}">{{'Answer'|trans}}</a></li> #}
                         <li><a class="dropdown-item" href="{{ path('app_session_index') }}">{{'Session'|trans}}</a></li>
-                        {# <li><a class="dropdown-item" href="{{ path('app_player_index') }}">{{'Player'|trans}}</a></li> #}
                         {% if is_granted('ROLE_SUPER_ADMIN') %}
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('app_user_index') }}">{{'Users'|trans}}</a></li>
@@ -56,11 +54,7 @@
                     </li>
                     {% set codeSession = app.session.get("session_code") is empty ? "" : app.session.get("session_code") %} 
                     {% set playerId = app.session.get("player_id") is empty ? "" : app.session.get("player_id") %} 
-                    {% if codeSession === "" and is_granted('ROLE_ADMIN')%}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ path('app_session_new') }}">{{'Create session'|trans}}</a>
-                        </li>
-                    {% elseif playerId !== "" or codeSession !== "" %}
+                    {% if playerId !== "" or codeSession !== "" %}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ path('app_session_salon') }}">{{'Show session'|trans}}</a>
                         </li>
