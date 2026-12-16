@@ -31,7 +31,7 @@ class QuestionType extends AbstractType
                 'allow_delete' => true,
                 'by_reference' => false,
             ])
-            ->add('Image', EntityType::class, [
+            ->add('images', EntityType::class, [
                 'class' => Image::class,
                 'choice_label' => 'path',
                 'label' => 'Images (facultatif)',
