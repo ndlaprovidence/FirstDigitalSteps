@@ -1,35 +1,44 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Image{% endblock %}
+{% block title %}{{"Image"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Image</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ image.id }}</td>
-            </tr>
-            <tr>
-                <th>Path</th>
-                <td>{{ image.path }}</td>
-            </tr>
-            <tr>
-                <th>Aperçu</th>
-                <td>
-                    <img
-                        src="{{ asset('uploads/slides/' ~ image.path) }}"
-                        alt="Image {{ image.id }}"
-                        style="max-width: 100%; max-height: 400px; object-fit: contain;"
-                    >
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="d-flex flex-wrap gap-3 align-items-start">
 
-    <a href="{{ path('app_image_index') }}">back to list</a>
+        <div class="card overflow-hidden">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"Image"|trans}}</h2>
+            </div>
+            <div class="table-responsive">
+                <img
+                    src="{{ asset('uploads/slides/' ~ image.path) }}"
+                    alt="Image {{ image.id }}"
+                    style="max-width: 100%; max-height: 400px; object-fit: contain;"
+                >
+            </div>
+        </div>
+        
+        <div class="card" style="min-width: 18rem;">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"Information"|trans}}</h2>
+            </div>
+            <div class="table-responsive d-flex flex-column p-2">
+                <table>
+                    <tr>
+                        <th scope="row">{{"Id"|trans}}</th>
+                        <td class="align-middle">{{ image.id }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">{{"Path"|trans}}</th>
+                        <td>{{ image.path }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
 
+    </div>
 
-    {{ include('image/_delete_form.html.twig') }}
+    {{ include('actions/_action_form.html.twig', { 'id': image.id, 'app_index': 'app_image_index', 'app_edit': 'app_image_edit', 'app_delete': 'image/_delete_form.html.twig' }) }}
+
 {% endblock %}

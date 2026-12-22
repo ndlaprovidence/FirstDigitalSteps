@@ -73,16 +73,7 @@
         </div>
     </div>
 
-    {# Actions #}
-    <div class="d-flex flex-wrap align-items-center gap-2">
-        <a href="{{ path('app_session_index') }}" class="btn btn-outline-secondary me-auto">
-            {{ "back to list"|trans }}
-        </a>
-        <a href="{{ path('app_session_edit', {'Code': session.Code}) }}" class="btn btn-primary">
-            {{ "edit"|trans }}
-        </a>
-        {{ include('session/_delete_form.html.twig') }}
-    </div>
+    {{ include('actions/_action_form.html.twig', { 'Code': session.Code, 'app_index': 'app_session_index', 'app_edit': 'app_session_edit', 'app_delete': 'session/_delete_form.html.twig' }) }}
 
 </div>
 {% endblock %}

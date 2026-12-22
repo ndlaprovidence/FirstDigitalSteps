@@ -3,46 +3,54 @@
 {% block title %}{{"Question"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>{{"Question"|trans}}</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>{{"Id"|trans}}</th>
-                <td>{{ question.id }}</td>
-            </tr>
-            <tr>
-                <th>{{"Text"|trans}}</th>
-                <td>{{ question.Text }}</td>
-            </tr>
-            <tr>
-                <th>{{"Explication"|trans}}</th>
-                <td>{{ question.explication }}</td>
-            </tr>
-            <tr>
-                <th>{{"Theme"|trans}}</th>
-                <td>{{ question.theme.title }}</td>
-            </tr>
-            <tr>
-                <th>{{"Answer"|trans}}</th>
-                <td>
-                    {% if question.answers is not empty %}
-                        <ul>
-                        {% for answer in question.answers %}
-                            <li>{{ answer.text }}</li>
-                        {% endfor %}
-                        </ul>
-                    {% else %}
-                        {{"no answer found"|trans}}
-                    {% endif %}
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="d-flex flex-wrap gap-3 align-items-start">
+        <div class="card" style="min-width: 18rem;">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"Question"|trans}}</h2>
+            </div>
+            <div class="table-responsive d-flex flex-column p-2">
+                <table>
+                    <tr>
+                        <th>{{"Id"|trans}}</th>
+                        <td>{{ question.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Text"|trans}}</th>
+                        <td>{{ question.Text }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Explication"|trans}}</th>
+                        <td>{{ question.explication }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Theme"|trans}}</th>
+                        <td>{{ question.theme.title }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
 
-    <a href="{{ path('app_question_index') }}">{{"back to list"|trans}}</a>
+        <div class="card" style="max-width: min-wight;">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"Answer"|trans}}</h2>
+            </div>
+            <div class="table-responsive d-flex flex-column p-2">
+                <table>
+                        {% if question.answers is not empty %}
+                            {% for answer in question.answers %}
+                                <tr>
+                                    <td class="m-1 {% if answer.isRight %} btn btn-success {% else %} btn btn-danger {% endif %}">{{ answer.text }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <td>{{"no answer found"|trans}}</td>
+                        {% endif %}
+                </table>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_question_edit', {'id': question.id}) }}">{{"edit"|trans}}</a>
+    {{ include('actions/_action_form.html.twig', { 'id': question.id, 'app_index': 'app_question_index', 'app_edit': 'app_question_edit', 'app_delete': 'question/_delete_form.html.twig' }) }}
 
-    {{ include('question/_delete_form.html.twig') }}
 {% endblock %}

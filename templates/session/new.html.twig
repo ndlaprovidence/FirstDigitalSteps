@@ -7,5 +7,7 @@
 
     {{ include('session/_form.html.twig') }}
 
-    <a href="{{ path('app_index') }}">{{"back to présentation page"|trans}}</a>
+    <a href="{{ path('app_index') }}" class="btn btn-outline-secondary me-auto">
+        {{ "back to presentation page"|trans }}
+    </a>
 {% endblock %}

@@ -1,0 +1,16 @@
+{# Actions #}
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+    {% if app_index is defined %}
+        <a href="{{ path(app_index) }}" class="btn btn-outline-secondary me-auto">
+            {{ "back to list"|trans }}
+        </a>
+    {% endif %}
+    {% if app_edit is defined %}
+        <a href="{% if Code is defined %}{{ path(app_edit, { 'Code': Code }) }}{% else %}{{ path(app_edit, { 'id': id }) }}{% endif %}" class="btn btn-primary">
+            {{ "edit"|trans }}
+        </a>
+    {% endif %}
+    {% if app_delete is defined %}
+        {{ include(app_delete) }}
+    {% endif %}
+</div>

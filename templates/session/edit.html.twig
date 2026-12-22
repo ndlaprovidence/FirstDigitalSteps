@@ -6,8 +6,7 @@
     <h1>{{"Edit Session"|trans}}</h1>
 
     {{ include('session/_form.html.twig', {'button_label': 'Update'}) }}
+    
+    {{ include('actions/_action_form.html.twig', { 'id': session.id, 'app_index': 'app_session_index', 'app_delete': 'session/_delete_form.html.twig' }) }}
 
-    <a href="{{ path('app_session_index') }}">{{"back to list"|trans}}</a>
-
-    {{ include('session/_delete_form.html.twig') }}
 {% endblock %}
