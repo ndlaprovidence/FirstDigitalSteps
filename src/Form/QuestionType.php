@@ -24,14 +24,7 @@ class QuestionType extends AbstractType
             ])
             ->add('text')
             ->add('explication')
-            ->add('answers', CollectionType::class, [
-                'entry_type' => AnswerType::class,
-                'entry_options' => ['label' => false,'show_Question' => false],
-                'allow_add' => true,
-                'allow_delete' => true,
-                'by_reference' => false,
-            ])
-            ->add('Image', EntityType::class, [
+            ->add('Images', EntityType::class, [
                 'class' => Image::class,
                 'choice_label' => 'path',
                 'label' => 'Images (facultatif)',
@@ -51,6 +44,13 @@ class QuestionType extends AbstractType
                         ),
                     ]),
                 ],
+            ])
+            ->add('answers', CollectionType::class, [
+                'entry_type' => AnswerType::class,
+                'entry_options' => ['label' => false,'show_Question' => false],
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
             ]);
             
     }
