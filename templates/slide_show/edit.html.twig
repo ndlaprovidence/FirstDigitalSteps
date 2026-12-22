@@ -1,13 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit SlideShow{% endblock %}
+{% block title %}{{"Edit SlideShow"|trans}}{% endblock %}
 
 {% block body %}
-    <h1>Edit SlideShow</h1>
+    <h1>{{"Edit SlideShow"|trans}}</h1>
 
     {{ include('slide_show/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('app_slide_show_index') }}">back to list</a>
+    {{ include('actions/_action_form.html.twig', { 'id': slide_show.id, 'app_index': 'app_slide_show_index', 'app_delete': 'slide_show/_delete_form.html.twig' }) }}
 
-    {{ include('slide_show/_delete_form.html.twig') }}
 {% endblock %}

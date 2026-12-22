@@ -33,16 +33,12 @@
                         <th scope="row">{{"Path"|trans}}</th>
                         <td>{{ image.path }}</td>
                     </tr>
-                    <tr>
-                        <th scope="row">{{"Actions"|trans}}</th>
-                        <td>{{ include('actions/_action_form.html.twig', {'object': image, 'app_delete': 'app_image_delete', 'app_edit': 'app_image_edit'}) }}</td>
-                    </tr>
                 </table>
             </div>
         </div>
 
     </div>
-    <div class="d-flex justify-content-end">
-        <a href="{{ path('app_image_index') }}">{{"back to list"|trans}}</a>
-    </div>
+
+    {{ include('actions/_action_form.html.twig', { 'id': image.id, 'app_index': 'app_image_index', 'app_edit': 'app_image_edit', 'app_delete': 'image/_delete_form.html.twig' }) }}
+
 {% endblock %}

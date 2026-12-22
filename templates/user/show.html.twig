@@ -3,32 +3,35 @@
 {% block title %}User{% endblock %}
 
 {% block body %}
-    <h1>User</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ user.id }}</td>
-            </tr>
-            <tr>
-                <th>Email</th>
-                <td>{{ user.email }}</td>
-            </tr>
-            <tr>
-                <th>Roles</th>
-                <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
-            </tr>
-            <tr>
-                <th>IsVerified</th>
-                <td>{{ user.isVerified ? 'Yes' : 'No' }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="d-flex flex-wrap gap-3 align-items-start">
+        <div class="card" style="min-width: 18rem;">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"User"|trans}}</h2>
+            </div>
+            <div class="table-responsive d-flex flex-column p-2">
+                <table>
+                    <tr>
+                        <th>{{"Id"|trans}}</th>
+                        <td>{{ user.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Email"|trans}}</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Roles"|trans}}</th>
+                        <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"IsVerified"|trans}}</th>
+                        <td>{{ user.isVerified ? 'Yes' : 'No' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_user_index') }}">back to list</a>
+    {{ include('actions/_action_form.html.twig', { 'id': user.id, 'app_index': 'app_user_index', 'app_edit': 'app_user_edit', 'app_delete': 'user/_delete_form.html.twig' }) }}
 
-    <a href="{{ path('app_user_edit', {'id': user.id}) }}">edit</a>
-
-    {{ include('user/_delete_form.html.twig') }}
 {% endblock %}

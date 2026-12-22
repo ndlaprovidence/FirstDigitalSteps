@@ -7,5 +7,6 @@
 
     {{ include('image/_form.html.twig') }}
 
-    <a href="{{ path('app_image_index') }}">{{"back to list"|trans}}</a>
+    {{ include('actions/_action_form.html.twig', { 'id': image.id, 'app_index': 'app_image_index' }) }}
+
 {% endblock %}

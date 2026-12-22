@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    <div class="card">
+    <div class="card overflow-hidden">
         <div class="card-header">
             <h2 class="h5 m-0">{{"Image index"|trans}}</h2>
         </div>
@@ -23,13 +23,13 @@
                             <td>{{ image.id }}</td>
                             <td>{{ image.path }}</td>
                             <td align='center'>
-                                {{ include('actions/_action_form.html.twig', {'object': image, 'app_show': 'app_image_show'}) }}
+                                {{ include('actions/_icone_form.html.twig', {'id': image.id, 'app_show': 'app_image_show'}) }}
                             </td>
                         </tr>
                     {% else %}
                         <tr>
                             <td colspan="3" class="text-center text-body-secondary py-3">
-                                {{ "no player found"|trans }}
+                                {{ "no records found"|trans }}
                             </td>
                         </tr>
                     {% endfor %}
