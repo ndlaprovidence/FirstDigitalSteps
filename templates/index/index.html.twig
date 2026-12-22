@@ -15,7 +15,7 @@
 
         {# Présentation #}
         <div class="card">
-            <div class="card-body text-center">
+            <div class="card-body text-center bg-info>
                 <h2 class="h5 m-0">
                     Le site propose des questions réparties en différentes thématiques, avec des diaporamas pour revoir les notions essentielles. À chaque étape, l’utilisateur peut tester sa compréhension du matériel informatique et les attitudes à adopter pour l’utiliser correctement.<br><br>
 
@@ -68,5 +68,17 @@
                 </div>
             {% endif %}
         </div>
+        {% if is_granted('ROLE_ADMIN') %}
+                <header class="d-flex flex-column align-items-center text-center gap-3">
+                    <h1 class="m-0">Comment créer une session ?</h1>
+                </header>
+                <div class="card bg-info">
+                    <div class="card-body text-center">
+                        <h2 class="h5 m-0">
+                            Cliquez sur le bouton "Créer"
+                        </h2>
+                    </div>
+                </div>
+                {% endif %}
     </div>
 {% endblock %}
