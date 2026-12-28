@@ -4,21 +4,71 @@
 
 {% block body %}
 
-    <div class="card overflow-hidden" style="min-width: 18rem;">
-        <div class="card-header">
-            <h2 class="h5 m-0">{{"SlideShow"|trans}}</h2>
+    <div class="d-flex flex-wrap gap-3 align-items-start">
+
+        <div class="card overflow-hidden" style="min-width: 18rem;">
+            <div class="card-header">
+                <h2 class="h5 m-0">{{"SlideShow"|trans}}</h2>
+            </div>
+            <div class="table-responsive d-flex flex-column p-2">
+                <table>
+                    <tr>
+                        <th>{{"Id"|trans}}</th>
+                        <td>{{ slide_show.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>{{"Title"|trans}}</th>
+                        <td>{{ slide_show.title }}</td>
+                    </tr>
+                </table>
+            </div>
         </div>
-        <div class="table-responsive d-flex flex-column p-2">
-            <table>
-                <tr>
-                    <th>{{"Id"|trans}}</th>
-                    <td>{{ slide_show.id }}</td>
-                </tr>
-                <tr>
-                    <th>{{"Title"|trans}}</th>
-                    <td>{{ slide_show.title }}</td>
-                </tr>
-            </table>
+
+        <div class="d-flex flex-wrap gap-3 justify-content-start">
+
+            {% for slide in slide_show.slides|sort((a, b) => a.Position <=> b.Position) %}
+                
+                <div class="card d-flex gap-2 p-2">
+                    <div class="card overflow-hidden" style="min-width: 18rem;">
+                        <div class="card-header">
+                            <h2 class="h5 m-0">{{"Slide"|trans}} n°{{ slide.id }}</h2>
+                        </div>
+                        <div class="table-responsive d-flex flex-column p-2">
+                            <table>
+                                <tr>
+                                    <th>{{"Title"|trans}}</th>
+                                    <td>{{ slide.title }}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{"Position"|trans}}</th>
+                                    <td>{{ slide.Position }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 align-items-start">
+
+                        {% for image in slide.image %}
+                            
+                            <div class="card overflow-hidden">
+                                <div class="card-header">
+                                    <h2 class="h5 m-0">{{"Image"|trans}} : {{image.id}}</h2>
+                                </div>
+                                <div class="table-responsive">
+                                    <img
+                                        src="{{ asset('uploads/slides/' ~ image.path) }}"
+                                        alt="Image {{ image.id }}"
+                                        style="max-width: 100%; max-height: 400px; object-fit: contain;"
+                                    >
+                                </div>
+                            </div>
+
+                        {% endfor %}
+                    </div>
+                </div>
+
+            {% endfor %}
         </div>
     </div>
 
