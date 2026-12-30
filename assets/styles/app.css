@@ -1,3 +1,9 @@
 body {
     background-color: skyblue;
 }
+
+/* opacity for image */
+:hover.hover-credit{
+    opacity: 1!important;
+    transition: opacity 0.3s ease;
+}

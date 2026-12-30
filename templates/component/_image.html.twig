@@ -1,0 +1,14 @@
+<div class="position-relative d-inline-block">
+    <img src="{{ asset('uploads/slides/' ~ image.path) }}"
+        alt="{{ title }}"
+        class="img-fluid rounded shadow">
+    {% if image.credit is defined %}
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-0 hover-credit">
+            {% if image.credit.lien_source is defined %}
+                <a class="position-absolute bottom-0 end-0 translate-middle alert alert-info" role="alert" href="{{ image.credit.lien_source }}">{{"By"|trans}} {{image.credit.Auteur}}</a>
+            {% else %}
+                <span class="position-absolute bottom-0 end-0 translate-middle alert alert-info" role="alert">{{"By"|trans}} {{image.credit.Auteur}}</span>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

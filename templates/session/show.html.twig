@@ -73,7 +73,7 @@
         </div>
     </div>
 
-    {{ include('actions/_action_form.html.twig', { 'Code': session.Code, 'app_index': 'app_session_index', 'app_edit': 'app_session_edit', 'app_delete': 'session/_delete_form.html.twig' }) }}
+    {{ include('component/_action_form.html.twig', { 'Code': session.Code, 'app_index': 'app_session_index', 'app_edit': 'app_session_edit', 'app_delete': 'session/_delete_form.html.twig' }) }}
 
 </div>
 {% endblock %}

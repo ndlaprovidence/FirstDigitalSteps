@@ -20,7 +20,7 @@
                 <tbody id="dashboard-player">
                     <tr>
                         <td colspan="3" class="text-center">
-                            {{ include('actions/_new_form.html.twig', {'app_new': 'app_slide_show_new'}) }}
+                            {{ include('component/_new_form.html.twig', {'app_new': 'app_slide_show_new'}) }}
                         </td>
                     </tr>
                     {% for slide_show in slide_shows %}
@@ -28,7 +28,7 @@
                             <td>{{ slide_show.id }}</td>
                             <td>{{ slide_show.title }}</td>
                             <td align='center'>
-                                {{ include('actions/_icone_form.html.twig', {'id': slide_show.id, 'app_show': 'app_slide_show_show', 'app_edit': 'app_slide_show_edit', 'app_delete': 'app_slide_show_delete'}) }}
+                                {{ include('component/_icone_form.html.twig', {'id': slide_show.id, 'app_show': 'app_slide_show_show', 'app_edit': 'app_slide_show_edit', 'app_delete': 'app_slide_show_delete'}) }}
                             </td>
                         </tr>
                     {% else %}
