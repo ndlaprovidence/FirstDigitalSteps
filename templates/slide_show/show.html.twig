@@ -22,6 +22,6 @@
         </div>
     </div>
 
-    {{ include('actions/_action_form.html.twig', { 'id': slide_show.id, 'app_index': 'app_slide_show_index', 'app_edit': 'app_slide_show_edit', 'app_delete': 'slide_show/_delete_form.html.twig' }) }}
+    {{ include('component/_action_form.html.twig', { 'id': slide_show.id, 'app_index': 'app_slide_show_index', 'app_edit': 'app_slide_show_edit', 'app_delete': 'slide_show/_delete_form.html.twig' }) }}
 
 {% endblock %}

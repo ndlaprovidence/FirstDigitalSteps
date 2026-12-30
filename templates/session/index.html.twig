@@ -35,7 +35,7 @@
                             {% endfor %}
                             <td>{{ count }}</td>
                             <td align='center'>
-                                {{ include('actions/_icone_form.html.twig', {'Code': session.Code, 'id': session.id, 'app_show': 'app_session_show', 'app_edit': 'app_session_edit', 'app_delete': 'app_session_delete'}) }}
+                                {{ include('component/_icone_form.html.twig', {'Code': session.Code, 'id': session.id, 'app_show': 'app_session_show', 'app_edit': 'app_session_edit', 'app_delete': 'app_session_delete'}) }}
                             </td>
                         </tr>
                     {% else %}

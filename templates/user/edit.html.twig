@@ -7,6 +7,6 @@
 
     {{ include('user/_form.html.twig', {'button_label': 'Update'}) }}
 
-    {{ include('actions/_action_form.html.twig', { 'id': user.id, 'app_index': 'app_user_index', 'app_delete': 'user/_delete_form.html.twig' }) }}
+    {{ include('component/_action_form.html.twig', { 'id': user.id, 'app_index': 'app_user_index', 'app_delete': 'user/_delete_form.html.twig' }) }}
 
 {% endblock %}

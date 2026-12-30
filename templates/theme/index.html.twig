@@ -22,7 +22,7 @@
                 <tbody id="dashboard-player">
                     <tr>
                         <td colspan="4" class="text-center">
-                            {{ include('actions/_new_form.html.twig', {'app_new': 'app_theme_new'}) }}
+                            {{ include('component/_new_form.html.twig', {'app_new': 'app_theme_new'}) }}
                         </td>
                     </tr>
                     {% for theme in themes %}
@@ -31,7 +31,7 @@
                             <td>{{ theme.title }}</td>
                             <td>{{ theme.description }}</td>
                             <td align='center'>
-                                {{ include('actions/_icone_form.html.twig', {'id': theme.id, 'app_show': 'app_theme_show', 'app_edit': 'app_theme_edit', 'app_delete': 'app_theme_delete'}) }}
+                                {{ include('component/_icone_form.html.twig', {'id': theme.id, 'app_show': 'app_theme_show', 'app_edit': 'app_theme_edit', 'app_delete': 'app_theme_delete'}) }}
                             </td>
                         </tr>
                     {% else %}
