@@ -73,6 +73,6 @@
         </div>
     </div>
 
-    {{ include('actions/_action_form.html.twig', { 'id': slide.id, 'app_index': 'app_slide_index', 'app_edit': 'app_slide_edit', 'app_delete': 'slide/_delete_form.html.twig' }) }}
+    {{ include('component/_action_form.html.twig', { 'id': slide.id, 'app_index': 'app_slide_index', 'app_edit': 'app_slide_edit', 'app_delete': 'slide/_delete_form.html.twig' }) }}
 
 {% endblock %}
