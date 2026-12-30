@@ -50,24 +50,6 @@ final class ImageController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_image_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Image $image, EntityManagerInterface $entityManager): Response
-    {
-        $form = $this->createForm(ImageType::class, $image);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_image_index', [], Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->render('image/edit.html.twig', [
-            'image' => $image,
-            'form' => $form,
-        ]);
-    }
-
     #[Route('/{id}', name: 'app_image_delete', methods: ['POST'])]
     public function delete(Request $request, Image $image, EntityManagerInterface $entityManager): Response
     {
